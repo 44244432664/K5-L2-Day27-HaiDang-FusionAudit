@@ -85,7 +85,7 @@ def main():
     for n in range(1,6):
         id = 54+n
         lines.append(f"| {n:02} | [Task {id}]({HOST}/tasks/{id}) / job {id} | 0–19 | {'11 / 208' if n == 4 else '10 / 200'} |")
-    lines += ["", "Đã kiểm qua API: tất cả frame có 3 camera; track ID, frame, outside và tọa độ cuboid khớp nguồn (sai số 0). Đã đối chiếu thêm metadata calibration của đủ 300 cặp frame–camera trên job 55–59: không thiếu ma trận, sai số lớn nhất 0. Chưa xem hoặc xác nhận ảnh bằng AI. Chi tiết kiểm: `local/human-review/cvat_receipt.json`.", "", "## Thứ tự review", "", "| Mục | Sequence | Camera | Frame cần mở | Track gợi ý | Việc cần kiểm |", "|---|---|---|---|---|---|"]
+    lines += ["", "Đã kiểm qua API: tất cả frame có 3 camera; track ID, frame, outside và tọa độ cuboid khớp nguồn (sai số 0). Đã đối chiếu thêm metadata calibration của đủ 300 cặp frame–camera trên job 55–59: không thiếu ma trận, sai số lớn nhất 0. Bước kiểm API này chỉ đối chiếu cấu trúc dữ liệu và tọa độ. P5 phụ trách xác nhận trực quan trên CVAT. Chi tiết kiểm: `local/human-review/cvat_receipt.json`.", "", "## Thứ tự review", "", "| Mục | Sequence | Camera | Frame cần mở | Track gợi ý | Việc cần kiểm |", "|---|---|---|---|---|---|"]
     for c in CASES:
         links = ", ".join(f"[{v['frame']}]({v['url']})" for v in c["views"])
         lines.append(f"| {c['id']} | {c['sequence'][-2:]} | {c['camera']} | {links} | {c['tracks']} | {c['title']} |")

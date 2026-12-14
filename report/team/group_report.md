@@ -48,7 +48,7 @@ Các mục trên đã được kiểm tra nhưng chưa phân biệt rõ không c
 
 ## 5. Đóng góp và hồ sơ nộp
 
-Giữ phân công theo [TEAM.md](../../TEAM.md) và năm báo cáo cá nhân: Cao Quang Linh phụ trách ngưỡng và lý do; Đặng Minh Quân phụ trách các bảng kiểm tra và kết quả holdout; Đặng Quốc Thái quản lý quỹ lượt và nhật ký; Nguyễn Tuấn Hưng tổng hợp QC6 và điều kiện bàn giao; Nguyễn Hải Đăng điều phối, trực tiếp review và xác nhận các lỗi yaw/ID nêu trên, tổng hợp kết quả cuối.
+Cao Quang Linh phụ trách giải thích ngưỡng và số đo. Đặng Minh Quân phụ trách kết quả chạy luật, holdout và phần kỹ thuật của demo. Đặng Quốc Thái đối chiếu nhật ký xem, nhật ký sửa và quỹ lượt. Nguyễn Tuấn Hưng theo dõi bốn mục Hold và cập nhật QC6 theo kết luận của Nguyễn Hải Đăng. Đăng đã trực tiếp review và xác nhận các lỗi yaw/ID nêu trên, đồng thời phụ trách chốt hồ sơ và trình bày. Mỗi thành viên hoàn thiện báo cáo cá nhân của mình. [Phân công và hồ sơ đối chiếu](../../TEAM.md#phân-công-rà-soát-và-bàn-giao)
 
 Bộ trình bày gồm **5 slide chính và 1 slide demo** trong [present.pdf](../../ket-qua/present.pdf). Phần điểm cộng có [3 thẻ tính năng](../../ket-qua/cvat_features.md), công cụ chạy trên sequence 01–04 và giao diện [audit_workbench.html](../../ket-qua/tinh-nang/audit_workbench.html). Công cụ khoanh `22/240` ô camera–frame nghi ngờ; hàng đợi vẫn là `11` lượt so với `11` lượt của cách cũ, chưa chứng minh giảm lượt xem. Góc `−0,90°` và độ trễ `+210 ms` là kết quả ước lượng, chưa phải hiệu chỉnh cảm biến được nghiệm thu.
 

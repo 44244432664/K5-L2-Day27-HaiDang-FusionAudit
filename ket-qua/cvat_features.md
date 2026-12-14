@@ -88,6 +88,8 @@ P5 đã review23 bộ và hoàn tất5job. Kết luận bổ sung xác nhận4 c
 
 **Tốn lượt mở ảnh?** Không (`0` lượt; giao diện HTML chỉ hiển thị lưới số liệu và biểu đồ SVG, không chứa ảnh camera).
 
+P2 phụ trách chạy bản demo trên sequence 01–04 và đối chiếu kết quả với bảng cờ. P1 giải thích ngưỡng dùng để khoanh vùng. P4 kiểm các con số đưa lên slide, còn P5 trình bày kết quả và giới hạn của công cụ.
+
 Nguồn kết quả người: [review_history.md](review_history.md), [review_changes.csv](review_changes.csv). Phần AI trong công cụ chỉ xử lý số liệu/mã. Lịch sử ảnhAI ởCP3 được giữ và công khai riêng, không trình bày như xác minh người.
 
 ## Sửa bổ sung theo kết luận người

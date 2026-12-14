@@ -2,6 +2,8 @@
 
 P5 đã xác nhận hoàn tất review đúng 23 bộ trong danh sách. Kết quả cuối ở [review_history.md](review_history.md), [human_review_results.csv](human_review_results.csv) và [review_changes.csv](review_changes.csv). Phiếu HTML là công cụ ghi nháp; những quan sát chi tiết chưa được người mô tả không được tự điền thay.
 
+P3 phụ trách đối chiếu 11 lượt có `reviewer=AI` trong nhật ký ban đầu với các lượt P5 trực tiếp xem trên CVAT. P3 tính quỹ theo bộ sequence/frame/camera duy nhất. P4 dùng kết luận của P5 để cập nhật QC6. Với các sửa yaw/ID do trợ lý thực hiện theo chỉ định, P2 phụ trách đối chiếu bản lưu kỹ thuật khi cần, P4 phụ trách kiểm số liệu trước và sau sửa trong [bảng thay đổi](review_changes.csv).
+
 ## Task trên máy hiện tại
 
 CVAT local 2.84.0, tài khoản đang đăng nhập: Luma. Các task 55–59 là bản sao review mới, không phải task 97–100 của máy trong báo cáo cũ.
@@ -14,7 +16,7 @@ CVAT local 2.84.0, tài khoản đang đăng nhập: Luma. Các task 55–59 là
 | 04 | [Task 58](http://localhost:8080/tasks/58) / job 58 | 0–19 | 11 / 208 |
 | 05 | [Task 59](http://localhost:8080/tasks/59) / job 59 | 0–19 | 10 / 200 |
 
-Đã kiểm qua API: tất cả frame có 3 camera; track ID, frame, outside và tọa độ cuboid khớp nguồn (sai số 0). Đã đối chiếu thêm metadata calibration của đủ 300 cặp frame–camera trên job 55–59: không thiếu ma trận, sai số lớn nhất 0. Chưa xem hoặc xác nhận ảnh bằng AI. Chi tiết kiểm: `local/human-review/cvat_receipt.json`.
+Đã kiểm qua API: tất cả frame có 3 camera; track ID, frame, outside và tọa độ cuboid khớp nguồn (sai số 0). Đã đối chiếu thêm metadata calibration của đủ 300 cặp frame–camera trên job 55–59: không thiếu ma trận, sai số lớn nhất 0. Bước kiểm API này chỉ đối chiếu cấu trúc dữ liệu và tọa độ. P5 phụ trách xác nhận trực quan trên CVAT. Chi tiết kiểm: `local/human-review/cvat_receipt.json`.
 
 ## Thứ tự review
 

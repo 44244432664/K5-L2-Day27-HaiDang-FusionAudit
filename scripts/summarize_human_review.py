@@ -105,6 +105,8 @@ def main():
         dict(seq="sequence_04",track_id=90,frames="4-11",operation="delete_track",before="8 visible cuboids; internal track ID 198",after="track absent from saved task 58",evidence="server delete:tracks event and annotation read-back"),
         dict(seq="sequence_05",track_id=2,frames="0",operation="minor_position_width_adjustment",before="y=6.128678 m; width=1.848372 m",after="y=6.061410 m; width=1.982908 m",evidence="Saved annotation comparison; does not resolve original cam01 / track3 / track8 flags"),
     ]
+    for change in changes:
+        change["qc_owner"] = "P4"
     write_csv(OUT / "review_changes.csv", changes)
     summary = dict(reviewer="P5", name="Nguyễn Hải Đăng", user_statement="kiểm tra lịch sử sửa của tôi, chỉ có 1 box bị sai, và tôi đã sửa", planned_views_confirmed_by_user=True, unique_views=23, prior_views=11, new_views=12, per_sequence=[5,3,6,4,5], confirmed_correct_practice=1, reviewed_practice=8, practice_without_binary_outcome=7, reviewed_holdout=3, holdout_without_binary_outcome=3, flags_false_confirmed=0, flags_removed_without_binary_outcome=1, length_min=min(lengths), length_max=max(lengths), length_cv=length_cv, completed_jobs=5, event_count=len(events), original_thresholds_sha256=hashlib.sha256((OUT/"thresholds.yaml").read_bytes()).hexdigest(), snapshot_sha256=hashlib.sha256((LOCAL/"cvat_reviewed_annotations.json").read_bytes()).hexdigest())
     (LOCAL / "final_review_summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2), encoding="utf-8")

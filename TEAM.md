@@ -10,7 +10,7 @@
 
 ## Thành viên
 
-Điền đầy đủ thành viên (4–5 người). Dùng cột `Bí danh` (`P1` … `P5`) khi ghi cột `reviewer` trong `ket-qua/audit_log.csv`.
+Dùng bí danh P1–P5 khi ghi nhận thành viên trực tiếp xem ảnh trong nhật ký.
 
 | STT | Họ tên | MSSV | Email | Bí danh | Vai trò |
 | --: | ------ | ---- | ----- | ------- | ------- |
@@ -21,6 +21,18 @@
 |   5 | Nguyễn Hải Đăng | 2A202603190 |  | P5 | Điều phối (giữ giờ, 5 slide; kiêm reviewer chốt hồ sơ trước khi nộp) |
 
 Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy CVAT; ai mở ảnh của sequence nào thì sang máy đó. Phân công dự kiến: seq 01 → P1, seq 02 → P2, seq 03 → P3, seq 04 → P4 (điều chỉnh khi chia máy thực tế). Trưởng nhật ký là người duy nhất ghi `audit_log.csv` để quỹ 30 lượt không bị đếm trùng.
+
+## Phân công rà soát và bàn giao
+
+| Thành viên | Việc phụ trách đến khi bàn giao | Hồ sơ để đối chiếu |
+| --- | --- | --- |
+| Cao Quang Linh (P1) | Giải thích cách chọn ngưỡng từ sequence 01–04. Với các mục Hold về calibration hoặc đồng bộ, cung cấp số đo xe đỗ và xe chạy cho P4. | [Ngưỡng CP2](ket-qua/thresholds.yaml), [báo cáo kiểm tra](ket-qua/check_report.md) |
+| Đặng Minh Quân (P2) | Quản lý kết quả chạy sáu luật và bảng cờ holdout. Phụ trách kỹ thuật cho công cụ demo, đối chiếu số liệu đầu ra và hỗ trợ đọc lại nhãn đã sửa trên CVAT khi P5 cần kiểm tra. | [Cờ holdout](ket-qua/flags_holdout.csv), [công cụ và số liệu demo](ket-qua/cvat_features.md), [thay đổi nhãn](ket-qua/review_changes.csv) |
+| Đặng Quốc Thái (P3) | Quản lý nhật ký và quỹ 30 lượt. Đối chiếu người xem ảnh, người xác nhận và người thực hiện thao tác sửa với từng bản ghi. Khi P5 xem lại cùng sequence, frame và camera, ghi nhận lần review và chỉ tính bộ đó một lần vào quỹ. | [Nhật ký lượt xem](ket-qua/audit_log.csv), [nhật ký review](ket-qua/human_review_log.csv), [nhật ký sửa](ket-qua/correction_log.csv) |
+| Nguyễn Tuấn Hưng (P4) | Đối chiếu số đo trước và sau sửa với kết luận của P5. Theo dõi bốn mục Hold ở seq 01 cam01 (track 3), seq 01 cam03, seq 03 cam05 và seq 05 cam01. Cập nhật QC6 và quyết định bàn giao khi có kết luận riêng cho từng mục. | [QC6](ket-qua/qc6.csv), [quyết định và điều kiện bàn giao](ket-qua/decision.md) |
+| Nguyễn Hải Đăng (P5) | Phụ trách review trực quan, chốt kết luận theo camera, track và frame. Với mục Hold cần xem thêm, phối hợp P3 kiểm quỹ lượt, chuyển kết luận cho P4. Tổng hợp báo cáo nhóm, trình bày 5 slide chính và điều phối phần demo với P2. | [Kết quả review](ket-qua/human_review_results.csv), [báo cáo nhóm](report/team/group_report.md), [slide](ket-qua/present.pdf) |
+
+Mỗi thành viên phụ trách hoàn thiện báo cáo cá nhân và nộp lên LMS theo hạn của lớp.
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 

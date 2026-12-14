@@ -79,6 +79,8 @@ def main():
     changes=rows(OUT/'review_changes.csv');changes=[r for r in changes if r['operation'] not in ['align_yaw_assisted','repair_id_switch_assisted']]
     for c in corrections:
         changes.append(dict(seq=c['seq'],track_id=c['tracks'],frames=c['frames'],operation=c['operation']+'_assisted',before=c['before'],after=c['after'],evidence='Human reviewer P5 confirmed; assistant executed per instruction; exact CVAT read-back verified.'))
+    for change in changes:
+        change["qc_owner"] = "P4"
     csv_write(OUT/'review_changes.csv',changes)
     qc=rows(OUT/'qc6.csv')
     for r in qc:
