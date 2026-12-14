@@ -1,0 +1,112 @@
+# Checklist Day 27 · Kiểm định Camera–LiDAR
+
+Đánh dấu `[x]` sau khi hoàn thành từng việc. Chạy các lệnh PowerShell từ gốc repo. Hai mốc cần giữ là **phút 80 khóa ngưỡng** và **phút 135 khóa bài**.
+
+## CP0 · Chuẩn bị trước buổi
+
+- [x] Đã xác nhận fork của nhóm HaiDang ở chế độ public.
+- [ ] Nhóm đối chiếu tên fork với [hướng dẫn nộp](SUBMISSION.md) và xác nhận quyền push cho từng thành viên.
+- [x] [TEAM.md](TEAM.md) có tên nhóm, lớp, họ tên, MSSV, bí danh và vai trò của năm người, người giữ nhật ký và phân công sequence dự kiến.
+- [ ] Đã chốt nhánh A; còn bổ sung email và xác nhận máy phụ trách từng sequence.
+- [x] Cài đủ thư viện trong `requirements.txt`.
+- [x] CVAT local tại `http://localhost:8080` đã trả về phiên bản 2.85.0.
+- [x] Nhận `day27_practice.zip` từ coach, giải nén để có `data/sequence_01` đến `data/sequence_04`. Giữ dữ liệu, ảnh, zip task và mật khẩu ngoài Git. [Quy định dữ liệu](RULES.md)
+
+## CP1 · Phút 0–15 · Đối chiếu frame đầu
+
+- [x] `python check_setup.py --data data --cvat-url http://localhost:8080` trả về **Sẵn sàng**. Đã đối chiếu ma trận calibration cho cả 240 cặp frame–camera trong job 100–103 qua API với các tệp gốc.
+- [x] Đã tạo bốn gói `../d27-cvat/seq01.zip` đến `seq04.zip` cho các máy phụ trách. Mỗi gói có 20 frame × 3 camera và đã qua kiểm tra CRC.
+- [x] Đã nạp sequence 01 vào CVAT local và đọc lại qua API: task 97, 20 frame, 10 track, 200 cuboid. [Mở job 100](http://localhost:8080/tasks/97/jobs/100)
+- [x] Đã nạp cả 4 sequence trên máy CVAT hiện tại. Đã đối chiếu track ID và frame của từng cuboid với `labels.json` nguồn.
+- [x] Mở frame 0 của sequence 01. Ghi vào `TEAM.md` track của một xe đỗ, một xe chạy và nhận xét khi so ảnh camera, điểm LiDAR và cuboid. Lượt làm quen này được miễn quỹ ảnh.
+- [x] Qua kiểm tra cấu trúc `python -m labkit --checkpoint team`. Mục quan sát frame 0 phía trên được xác nhận riêng.
+
+### Job CVAT trên máy hiện tại
+
+| Người phụ trách dự kiến | Sequence | Task |
+|---|---|---|
+| P1 · Cao Quang Linh | 01 | [Job 100](http://localhost:8080/tasks/97/jobs/100) |
+| P2 · Đặng Minh Quân | 02 | [Job 101](http://localhost:8080/tasks/98/jobs/101) |
+| P3 · Đặng Quốc Thái | 03 | [Job 102](http://localhost:8080/tasks/99/jobs/102) |
+| P4 · Nguyễn Tuấn Hưng | 04 | [Job 103](http://localhost:8080/tasks/100/jobs/103) |
+| P5 · Nguyễn Hải Đăng | Điều phối | Xem cùng người phụ trách sequence |
+
+Nếu cần dựng lại trên máy phụ trách, giải nén gói thực hành của coach vào `data/`, mở CVAT local và chạy đoạn PowerShell sau từ gốc repo. Nhập số sequence gồm hai chữ số theo bảng. Script sẽ hỏi mật khẩu CVAT khi đăng nhập.
+
+```powershell
+$seq = Read-Host 'Sequence cua ban (02, 03, 04)'
+if ($seq -notin '02','03','04') { throw 'Nhap 02, 03 hoac 04' }
+$cvatUser = Read-Host 'Ten dang nhap CVAT local'
+python check_setup.py --data data --cvat-url http://localhost:8080
+if ($LASTEXITCODE -ne 0) { throw 'Kiem tra loi moi truong o tren' }
+python scripts/build_cvat_task.py --seq "data/sequence_$seq" --out "../d27-cvat/seq$seq.zip"
+if ($LASTEXITCODE -ne 0) { throw 'Chua tao duoc zip' }
+python scripts/push_cvat_labels.py create --seq "data/sequence_$seq" --zip "../d27-cvat/seq$seq.zip" --group HaiDang --name "D27-HaiDang-seq$seq" --host http://localhost:8080 --user $cvatUser
+```
+
+## CP2 · Phút 15–40 · Chọn ngưỡng từ dữ liệu
+
+- [x] Đã tạo bốn bảng `ket-qua/track_health_01.csv` đến `track_health_04.csv`, lần lượt có 10, 10, 10 và 11 track.
+
+  ```powershell
+  foreach ($s in '01','02','03','04') {
+      python -m labkit --health "sequence_$s"
+  }
+  ```
+
+- [x] Đã ghi lý do chọn ngưỡng từ sequence 01–04 trong [thresholds.yaml](ket-qua/thresholds.yaml), giữ `calib_deg: 0.5`.
+- [x] `python -m labkit --checkpoint thresholds` đã trả mã 0.
+
+## CP3 · Phút 40–80 · Xác minh cờ và khóa ngưỡng
+
+- [x] Nhóm đã chọn nhánh A. **A** dùng sáu luật có sẵn. **B** thêm hai luật và bảng độ lệch xe đỗ/xe chạy theo camera. **C** thực hiện CUSUM, hồi quy độ lệch theo tốc độ và báo recall có mẫu số. [Chi tiết các nhánh](ngay-27/lab-27.md)
+- [x] Đã sinh bốn tệp cờ. Sequence 01–04 lần lượt có 2, 0, 4 và 2 cờ.
+
+  ```powershell
+  foreach ($s in '01','02','03','04') {
+      python scripts/fusion_checks_l2.py --seq "data/sequence_$s" --thresholds ket-qua/thresholds.yaml --out "ket-qua/flags_$s.csv"
+  }
+  ```
+
+- [x] Đã tạo [nhật ký](ket-qua/audit_log.csv) và [báo cáo có lịch mở frame](ket-qua/check_report.md). Checkpoint `flags` đã đạt phần cấu trúc.
+- [x] Xác minh cả 8 cờ trong CVAT (mỗi luật có dưới 3 cờ).
+- [x] Mỗi lượt mở mới (sequence, frame, camera) ghi một dòng nhật ký có track, reviewer, lý do và phát hiện. Tối đa **30 lượt/nhóm, 10/sequence, 3/track**. Điền `checked=yes` và `correct=yes` hoặc `no` cho từng cờ đã xem.
+- [x] Báo cáo có so sánh độ lệch xe đỗ/xe chạy, nhận xét sequence 02 có 0 cờ và số liệu đối chiếu từng track bị gắn cờ.
+- [x] Tổng hợp precision **số đúng/số đã xem** từ kết quả xác minh của nhóm.
+- [ ] Khi nhóm sẵn sàng khóa ngưỡng, chạy lại `python -m labkit --checkpoint flags`, commit kết quả CP1–CP3 rồi gắn và đẩy tag `lock-d27`.
+
+  ```powershell
+  git add TEAM.md ket-qua
+  # Nếu nhóm đã sửa luật, chạy thêm: git add scripts/fusion_checks_l2.py
+  git diff --cached --stat
+  git commit -m "Khoa nguong Day 27"
+  git tag lock-d27
+  git push origin HEAD
+  git push origin lock-d27
+  ```
+
+## CP4 · Phút 80–95 · Chạy sequence 05 đúng một lần
+
+- [ ] Sau khi push tag, nhận `day27_holdout_seq05.zip` từ coach và giải nén vào `data/`.
+- [ ] Chạy **một lần duy nhất** với ngưỡng đã khóa. Sau đó tự kiểm bằng lệnh ở ô kế tiếp.
+
+  ```powershell
+  python scripts/fusion_checks_l2.py --seq data/sequence_05 --thresholds ket-qua/thresholds.yaml --out ket-qua/flags_holdout.csv
+  ```
+
+- [ ] Qua mốc `python -m labkit --checkpoint holdout`. Nếu mở ảnh xác minh, dùng phần quỹ còn lại và cập nhật nhật ký.
+
+## CP5 · Phút 95–135 · Chốt quyết định và hồ sơ
+
+- [ ] Chép [qc6.csv](templates/qc6.csv) và [decision.md](templates/decision.md) vào `ket-qua/`. Trong QC6, điền một dòng cho mỗi camera × sequence, kèm mã nguyên nhân khi xác định được.
+- [ ] Ghi **Release / Hold / Rework** ở phạm vi nhỏ nhất có bằng chứng (camera từ frame nào, track nào hoặc cả sequence). Mỗi Hold/Rework có điều kiện kiểm lại. Phần chưa kiểm ghi `sync_signature=chua_kiem`, chọn Hold và nêu việc cần kiểm.
+- [ ] Hoàn tất [báo cáo nhóm](report/team/group_report.md). **Từng thành viên** sao chép [mẫu cá nhân](report/team/MSSV_HoTen.md) thành `report/team/<MSSV>_<HoTen>.md` và trả lời đủ ba câu Exit ticket.
+- [ ] Xuất `ket-qua/present.pdf` gồm năm slide theo thứ tự: ngưỡng, cờ đúng/sai, calibration hay đồng bộ, kết quả sequence 05, quyết định và điều kiện. Dùng bảng hoặc biểu đồ với số liệu dẫn về tệp của nhóm.
+- [ ] Nếu làm điểm cộng, hoàn thành `ket-qua/cvat_features.md` và mã trong `ket-qua/tinh-nang/`. [Xưởng tính năng CVAT](ngay-27/nang-cao-cvat.md)
+- [ ] Chạy `python -m labkit --checkpoint submit` đến khi trả mã 0. Đối chiếu [rubric](RUBRIC.md), kiểm tra danh sách tệp, commit và push bản cuối lên fork trước phút 135.
+
+## CP6 · Phút 135–180 và hạn LMS
+
+- [ ] Trình bày 6 phút, chất vấn 3 phút. Mỗi kết luận dẫn về được một số đo trong hồ sơ.
+- [ ] Mở URL fork trong cửa sổ ẩn danh để kiểm tra khả năng truy cập.
+- [ ] **Mỗi thành viên tự nộp URL fork trên LMS.** Hạn mặc định theo GMT+7 là trước 23h59 cùng ngày với ca sáng, trước 11h59 hôm sau với ca chiều/tối. Ưu tiên mốc coach công bố. [Hướng dẫn nộp](SUBMISSION.md)
