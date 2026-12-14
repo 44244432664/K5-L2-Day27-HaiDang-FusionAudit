@@ -73,7 +73,7 @@ python scripts/push_cvat_labels.py create --seq "data/sequence_$seq" --zip "../d
 - [x] Mỗi lượt mở mới (sequence, frame, camera) ghi một dòng nhật ký có track, reviewer, lý do và phát hiện. Tối đa **30 lượt/nhóm, 10/sequence, 3/track**. Điền `checked=yes` và `correct=yes` hoặc `no` cho từng cờ đã xem.
 - [x] Báo cáo có so sánh độ lệch xe đỗ/xe chạy, nhận xét sequence 02 có 0 cờ và số liệu đối chiếu từng track bị gắn cờ.
 - [x] Tổng hợp precision **số đúng/số đã xem** từ kết quả xác minh của nhóm.
-- [ ] Khi nhóm sẵn sàng khóa ngưỡng, chạy lại `python -m labkit --checkpoint flags`, commit kết quả CP1–CP3 rồi gắn và đẩy tag `lock-d27`.
+- [x] Khi nhóm sẵn sàng khóa ngưỡng, chạy lại `python -m labkit --checkpoint flags`, commit kết quả CP1–CP3 rồi gắn và đẩy tag `lock-d27`.
 
   ```powershell
   git add TEAM.md ket-qua
