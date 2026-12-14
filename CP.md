@@ -87,22 +87,22 @@ python scripts/push_cvat_labels.py create --seq "data/sequence_$seq" --zip "../d
 
 ## CP4 · Phút 80–95 · Chạy sequence 05 đúng một lần
 
-- [ ] Sau khi push tag, nhận `day27_holdout_seq05.zip` từ coach và giải nén vào `data/`.
-- [ ] Chạy **một lần duy nhất** với ngưỡng đã khóa. Sau đó tự kiểm bằng lệnh ở ô kế tiếp.
+- [x] Sau khi push tag, nhận `day27_holdout_seq05.zip` từ coach và giải nén vào `data/`.
+- [x] Chạy **một lần duy nhất** với ngưỡng đã khóa. Sau đó tự kiểm bằng lệnh ở ô kế tiếp.
 
   ```powershell
   python scripts/fusion_checks_l2.py --seq data/sequence_05 --thresholds ket-qua/thresholds.yaml --out ket-qua/flags_holdout.csv
   ```
 
-- [ ] Qua mốc `python -m labkit --checkpoint holdout`. Nếu mở ảnh xác minh, dùng phần quỹ còn lại và cập nhật nhật ký.
+- [x] Qua mốc `python -m labkit --checkpoint holdout`. Nếu mở ảnh xác minh, dùng phần quỹ còn lại và cập nhật nhật ký.
 
 ## CP5 · Phút 95–135 · Chốt quyết định và hồ sơ
 
-- [ ] Chép [qc6.csv](templates/qc6.csv) và [decision.md](templates/decision.md) vào `ket-qua/`. Trong QC6, điền một dòng cho mỗi camera × sequence, kèm mã nguyên nhân khi xác định được.
-- [ ] Ghi **Release / Hold / Rework** ở phạm vi nhỏ nhất có bằng chứng (camera từ frame nào, track nào hoặc cả sequence). Mỗi Hold/Rework có điều kiện kiểm lại. Phần chưa kiểm ghi `sync_signature=chua_kiem`, chọn Hold và nêu việc cần kiểm.
-- [ ] Hoàn tất [báo cáo nhóm](report/team/group_report.md). **Từng thành viên** sao chép [mẫu cá nhân](report/team/MSSV_HoTen.md) thành `report/team/<MSSV>_<HoTen>.md` và trả lời đủ ba câu Exit ticket.
-- [ ] Xuất `ket-qua/present.pdf` gồm năm slide theo thứ tự: ngưỡng, cờ đúng/sai, calibration hay đồng bộ, kết quả sequence 05, quyết định và điều kiện. Dùng bảng hoặc biểu đồ với số liệu dẫn về tệp của nhóm.
-- [ ] Nếu làm điểm cộng, hoàn thành `ket-qua/cvat_features.md` và mã trong `ket-qua/tinh-nang/`. [Xưởng tính năng CVAT](ngay-27/nang-cao-cvat.md)
+- [x] Chép [qc6.csv](templates/qc6.csv) và [decision.md](templates/decision.md) vào `ket-qua/`. Trong QC6, điền một dòng cho mỗi camera × sequence, kèm mã nguyên nhân khi xác định được.
+- [x] Ghi **Release / Hold / Rework** ở phạm vi nhỏ nhất có bằng chứng (camera từ frame nào, track nào hoặc cả sequence). Mỗi Hold/Rework có điều kiện kiểm lại. Phần chưa kiểm ghi `sync_signature=chua_kiem`, chọn Hold và nêu việc cần kiểm.
+- [x] Hoàn tất [báo cáo nhóm](report/team/group_report.md). **Từng thành viên** sao chép [mẫu cá nhân](report/team/MSSV_HoTen.md) thành `report/team/<MSSV>_<HoTen>.md` và trả lời đủ ba câu Exit ticket.
+- [x] Xuất `ket-qua/present.pdf` gồm năm slide theo thứ tự: ngưỡng, cờ đúng/sai, calibration hay đồng bộ, kết quả sequence 05, quyết định và điều kiện. Dùng bảng hoặc biểu đồ với số liệu dẫn về tệp của nhóm.
+- [x] Nếu làm điểm cộng, hoàn thành `ket-qua/cvat_features.md` và mã trong `ket-qua/tinh-nang/`. [Xưởng tính năng CVAT](ngay-27/nang-cao-cvat.md)
 - [ ] Chạy `python -m labkit --checkpoint submit` đến khi trả mã 0. Đối chiếu [rubric](RUBRIC.md), kiểm tra danh sách tệp, commit và push bản cuối lên fork trước phút 135.
 
 ## CP6 · Phút 135–180 và hạn LMS

@@ -1,0 +1,5 @@
+﻿seq,total_cam_frames,flagged_cam_frames,min_cvat_turns,flags_count,sensor_diagnosis,estimated_correction,residual_before,residual_after,low_iou_tracks,fix_suggestions
+sequence_01,60,12,4,2,cam03 f8–19 Calibration (SNS),-0.90 deg,18.71/20.53 px,2.24/2.09 px,-,track 3 (f10–19): Khóa chiều dài theo trung vị 3 frame đầu: l = 4.35 m
+sequence_02,60,0,0,0,Sạch,-,-,-,-,-
+sequence_03,60,10,5,4,cam05 f0–9 Đồng bộ thời gian (SNS/PRC),+210 ms,12.48 px,2.07 px,-,"track 2 (f6–9): Xoay bù ±180° về hướng ổn định: yaw = -180°; track 4 (f11→12): Kiểm tra tráo ID tại (23.0,5.4) ↔ (31.5,5.3); track 6 (f11→12): Kiểm tra tráo ID tại (31.5,5.3) ↔ (23.1,5.3)"
+sequence_04,60,0,2,2,Sạch,-,-,-,track 90 (IoU=0.038),track 5 (f0–19): Thu gọn l về khoảng 2–98% cụm điểm LiDAR: ~4.77 m (378 điểm); track 90 (f4–11): Xóa box ma (0 điểm LiDAR & IoU 2D–3D ≈ 0)

@@ -1,0 +1,171 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<title>CVAT Audit Copilot · Nhóm HaiDang</title>
+<style>
+  body { font-family: "Segoe UI", Arial, sans-serif; margin: 0; background: #f8fafc; color: #1d2939; }
+  header { background: #1a3355; color: #fff; padding: 18px 28px; }
+  header h1 { margin: 0 0 4px; font-size: 22px; }
+  header p { margin: 0; color: #d0e1f9; font-size: 13px; }
+  main { max-width: 1180px; margin: 18px auto; padding: 0 16px 32px; }
+  .kpis { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 18px; }
+  .kpi { background: #fff; border: 1px solid #d0d5dd; border-radius: 10px; padding: 12px 16px; }
+  .kpi .v { font-size: 24px; font-weight: 700; color: #1a3355; }
+  .kpi .l { font-size: 12px; color: #475467; margin-top: 2px; }
+  .legend { font-size: 12px; margin-bottom: 14px; color: #475467; }
+  .dot { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin: 0 4px -1px 10px; }
+  .seq-card { background: #fff; border: 1px solid #d0d5dd; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+  .seq-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 10px; }
+  .seq-head h2 { margin: 0; font-size: 17px; color: #1a3355; }
+  .badge { font-size: 12px; font-weight: 600; padding: 3px 9px; border-radius: 999px; margin-left: 6px; }
+  .badge.blue { background: #eff8ff; color: #175cd3; }
+  .badge.amber { background: #fffaeb; color: #b54708; }
+  .badge.green { background: #ecfdf3; color: #067647; }
+  .grid-wrap { overflow-x: auto; }
+  table.traffic { border-collapse: collapse; width: 100%; font-size: 11px; text-align: center; }
+  table.traffic th, table.traffic td { border: 1px solid #e4e7ec; padding: 4px 2px; min-width: 28px; }
+  table.traffic th { background: #f2f4f7; color: #344054; }
+  .cell.green { background: #d1fadf; color: #054f31; }
+  .cell.yellow { background: #fef0c7; color: #7a2e0e; }
+  .cell.amber { background: #fedf89; color: #93370d; font-weight: 700; }
+  .cell.red { background: #fee4e2; color: #912018; font-weight: 700; }
+  .cols { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-top: 12px; }
+  .panel { background: #f8fafc; border: 1px solid #eaecf0; border-radius: 8px; padding: 10px 14px; }
+  .panel h3 { margin: 0 0 6px; font-size: 13.5px; color: #1a3355; }
+  .panel ul { margin: 0; padding-left: 18px; font-size: 12.5px; line-height: 1.5; }
+  .fix { color: #067647; font-weight: 600; }
+  .triage { margin: 8px 0 0; font-size: 12px; color: #344054; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Trạm kiểm định CVAT (Fusion Audit Copilot) · Nhóm HaiDang</h1>
+  <p>Ghép Đèn tín hiệu Camera×Frame + Bác sĩ xe đỗ/chạy + Tự ước lượng góc/trễ + Đồng thuận 2D–3D & Gợi ý sửa · Không chứa ảnh dữ liệu</p>
+</header>
+<main>
+  <div class="kpis">
+    <div class="kpi"><div class="v">22 / 240</div><div class="l">Ô (frame, cam) nghi ngờ cần chú ý (9.2%)</div></div>
+    <div class="kpi"><div class="v">11 / 240</div><div class="l">Số cặp ảnh tối thiểu cần mở (4.6%)</div></div>
+    <div class="kpi"><div class="v">8 cờ</div><div class="l">Phát hiện đủ 100% cờ ở seq 01–04</div></div>
+    <div class="kpi"><div class="v">-0,90° / +210 ms</div><div class="l">Tự ước lượng góc seq01 cam03 & trễ seq03 cam05</div></div>
+  </div>
+  <div class="legend">
+    <b>Chú giải đèn tín hiệu (số trong ô = trung vị lệch px):</b>
+    <span class="dot" style="background:#d1fadf"></span>Xanh: đạt chuẩn
+    <span class="dot" style="background:#fef0c7"></span>Vàng nhạt: cận ngưỡng
+    <span class="dot" style="background:#fedf89"></span>Cam: nghi đồng bộ (&gt;6 px)
+    <span class="dot" style="background:#fee4e2"></span>Đỏ: lệch calibration (&gt;8,73 px)
+  </div>
+  
+        <section class="seq-card">
+          <div class="seq-head">
+            <h2>sequence_01</h2>
+            <div class="badges">
+              <span class="badge blue">Cờ: 2</span>
+              <span class="badge amber">Ô nghi ngờ: 12/60</span>
+              <span class="badge green">Tối thiểu cần mở: 4 lượt</span>
+            </div>
+          </div>
+          <div class="grid-wrap">
+            <table class="traffic">
+              <thead><tr><th>Cam\Fr</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th></tr></thead>
+              <tbody><tr><th>cam01</th><td class="cell green" title="cam01 f0: all=1.2px | xe đỗ=1.3px | xe chạy=1.1px | gap=-0.1px">1</td><td class="cell green" title="cam01 f1: all=3.3px | xe đỗ=3.5px | xe chạy=3.3px | gap=-0.3px">3</td><td class="cell green" title="cam01 f2: all=2.6px | xe đỗ=2.9px | xe chạy=2.6px | gap=-0.3px">3</td><td class="cell green" title="cam01 f3: all=2.1px | xe đỗ=2.0px | xe chạy=2.8px | gap=0.8px">2</td><td class="cell green" title="cam01 f4: all=2.0px | xe đỗ=2.4px | xe chạy=1.5px | gap=-0.9px">2</td><td class="cell green" title="cam01 f5: all=1.9px | xe đỗ=2.1px | xe chạy=1.6px | gap=-0.6px">2</td><td class="cell green" title="cam01 f6: all=2.7px | xe đỗ=3.6px | xe chạy=2.7px | gap=-1.0px">3</td><td class="cell green" title="cam01 f7: all=2.0px | xe đỗ=1.9px | xe chạy=2.4px | gap=0.5px">2</td><td class="cell green" title="cam01 f8: all=2.8px | xe đỗ=2.8px | xe chạy=2.7px | gap=-0.2px">3</td><td class="cell green" title="cam01 f9: all=3.5px | xe đỗ=3.5px | xe chạy=2.7px | gap=-0.8px">4</td><td class="cell green" title="cam01 f10: all=2.2px | xe đỗ=1.7px | xe chạy=3.9px | gap=2.2px">2</td><td class="cell green" title="cam01 f11: all=1.8px | xe đỗ=1.8px | xe chạy=1.7px | gap=-0.1px">2</td><td class="cell green" title="cam01 f12: all=2.0px | xe đỗ=2.2px | xe chạy=2.0px | gap=-0.3px">2</td><td class="cell green" title="cam01 f13: all=3.4px | xe đỗ=3.6px | xe chạy=3.4px | gap=-0.3px">3</td><td class="cell green" title="cam01 f14: all=2.4px | xe đỗ=2.6px | xe chạy=1.5px | gap=-1.1px">2</td><td class="cell green" title="cam01 f15: all=3.0px | xe đỗ=3.3px | xe chạy=2.0px | gap=-1.3px">3</td><td class="cell green" title="cam01 f16: all=3.1px | xe đỗ=3.5px | xe chạy=2.1px | gap=-1.4px">3</td><td class="cell green" title="cam01 f17: all=1.6px | xe đỗ=2.3px | xe chạy=0.7px | gap=-1.6px">2</td><td class="cell green" title="cam01 f18: all=1.2px | xe đỗ=2.4px | xe chạy=1.0px | gap=-1.4px">1</td><td class="cell green" title="cam01 f19: all=1.4px | xe đỗ=1.8px | xe chạy=1.0px | gap=-0.8px">1</td></tr><tr><th>cam03</th><td class="cell green" title="cam03 f0: all=1.2px | xe đỗ=1.3px | xe chạy=1.1px | gap=-0.2px">1</td><td class="cell green" title="cam03 f1: all=3.0px | xe đỗ=2.7px | xe chạy=3.5px | gap=0.8px">3</td><td class="cell green" title="cam03 f2: all=3.0px | xe đỗ=2.1px | xe chạy=3.6px | gap=1.5px">3</td><td class="cell green" title="cam03 f3: all=2.6px | xe đỗ=2.0px | xe chạy=3.7px | gap=1.7px">3</td><td class="cell green" title="cam03 f4: all=1.2px | xe đỗ=1.2px | xe chạy=1.4px | gap=0.2px">1</td><td class="cell green" title="cam03 f5: all=1.8px | xe đỗ=1.7px | xe chạy=2.4px | gap=0.7px">2</td><td class="cell green" title="cam03 f6: all=2.1px | xe đỗ=1.6px | xe chạy=2.7px | gap=1.2px">2</td><td class="cell green" title="cam03 f7: all=3.0px | xe đỗ=1.5px | xe chạy=3.5px | gap=2.0px">3</td><td class="cell red" title="cam03 f8: all=20.3px | xe đỗ=19.1px | xe chạy=22.2px | gap=3.1px">20</td><td class="cell red" title="cam03 f9: all=19.2px | xe đỗ=19.2px | xe chạy=19.4px | gap=0.3px">19</td><td class="cell red" title="cam03 f10: all=20.2px | xe đỗ=19.1px | xe chạy=20.7px | gap=1.7px">20</td><td class="cell red" title="cam03 f11: all=19.2px | xe đỗ=18.7px | xe chạy=20.1px | gap=1.4px">19</td><td class="cell red" title="cam03 f12: all=19.3px | xe đỗ=17.4px | xe chạy=20.3px | gap=2.9px">19</td><td class="cell red" title="cam03 f13: all=17.9px | xe đỗ=17.8px | xe chạy=20.5px | gap=2.8px">18</td><td class="cell red" title="cam03 f14: all=19.7px | xe đỗ=19.4px | xe chạy=20.4px | gap=1.0px">20</td><td class="cell red" title="cam03 f15: all=18.7px | xe đỗ=18.8px | xe chạy=18.3px | gap=-0.6px">19</td><td class="cell red" title="cam03 f16: all=18.8px | xe đỗ=17.4px | xe chạy=21.0px | gap=3.6px">19</td><td class="cell red" title="cam03 f17: all=19.3px | xe đỗ=19.5px | xe chạy=19.2px | gap=-0.3px">19</td><td class="cell red" title="cam03 f18: all=19.4px | xe đỗ=17.0px | xe chạy=20.9px | gap=3.8px">19</td><td class="cell red" title="cam03 f19: all=18.5px | xe đỗ=18.0px | xe chạy=20.5px | gap=2.4px">19</td></tr><tr><th>cam05</th><td class="cell green" title="cam05 f0: all=1.5px | xe đỗ=2.1px | xe chạy=1.2px | gap=-0.8px">2</td><td class="cell green" title="cam05 f1: all=2.9px | xe đỗ=2.3px | xe chạy=3.4px | gap=1.2px">3</td><td class="cell green" title="cam05 f2: all=3.0px | xe đỗ=1.8px | xe chạy=3.5px | gap=1.6px">3</td><td class="cell green" title="cam05 f3: all=2.5px | xe đỗ=2.4px | xe chạy=3.9px | gap=1.5px">3</td><td class="cell green" title="cam05 f4: all=1.4px | xe đỗ=1.4px | xe chạy=1.2px | gap=-0.2px">1</td><td class="cell green" title="cam05 f5: all=1.8px | xe đỗ=2.9px | xe chạy=1.6px | gap=-1.3px">2</td><td class="cell green" title="cam05 f6: all=3.1px | xe đỗ=2.3px | xe chạy=3.1px | gap=0.8px">3</td><td class="cell green" title="cam05 f7: all=3.0px | xe đỗ=1.4px | xe chạy=3.8px | gap=2.4px">3</td><td class="cell green" title="cam05 f8: all=3.0px | xe đỗ=3.2px | xe chạy=2.9px | gap=-0.4px">3</td><td class="cell green" title="cam05 f9: all=2.4px | xe đỗ=3.1px | xe chạy=1.0px | gap=-2.1px">2</td><td class="cell green" title="cam05 f10: all=2.2px | xe đỗ=2.4px | xe chạy=2.0px | gap=-0.5px">2</td><td class="cell green" title="cam05 f11: all=1.8px | xe đỗ=2.2px | xe chạy=1.4px | gap=-0.8px">2</td><td class="cell green" title="cam05 f12: all=2.2px | xe đỗ=2.8px | xe chạy=1.4px | gap=-1.4px">2</td><td class="cell green" title="cam05 f13: all=3.4px | xe đỗ=3.7px | xe chạy=2.7px | gap=-1.0px">3</td><td class="cell green" title="cam05 f14: all=2.7px | xe đỗ=2.8px | xe chạy=2.3px | gap=-0.5px">3</td><td class="cell green" title="cam05 f15: all=2.5px | xe đỗ=2.9px | xe chạy=2.5px | gap=-0.4px">3</td><td class="cell green" title="cam05 f16: all=3.7px | xe đỗ=3.8px | xe chạy=2.6px | gap=-1.3px">4</td><td class="cell green" title="cam05 f17: all=2.9px | xe đỗ=3.9px | xe chạy=1.6px | gap=-2.3px">3</td><td class="cell green" title="cam05 f18: all=2.2px | xe đỗ=2.3px | xe chạy=0.8px | gap=-1.6px">2</td><td class="cell green" title="cam05 f19: all=1.3px | xe đỗ=1.8px | xe chạy=1.0px | gap=-0.8px">1</td></tr></tbody>
+            </table>
+          </div>
+          <div class="cols">
+            <div class="panel">
+              <h3>Bác sĩ Cảm biến & Tự ước lượng góc/trễ</h3>
+              <ul><li><b>cam03 (f8–19) — Calibration (SNS):</b> Góc lệch ước lượng -0.90° | Xe đỗ 18.71→2.24 px, Xe chạy 20.53→2.09 px</li></ul>
+            </div>
+            <div class="panel">
+              <h3>Gợi ý sửa Nhãn 3D & Định tuyến CVAT</h3>
+              <ul><li><b>track 3 (f10–19) [LBL]:</b> size_drift (5.44 m) → <span class='fix'>Khóa chiều dài theo trung vị 3 frame đầu: l = 4.35 m</span></li></ul>
+              <p class="triage"><b>Hàng đợi mở ảnh đề xuất:</b> cam03 f7, cam03 f8, cam01 f9, cam01 f10</p>
+            </div>
+          </div>
+        </section>
+        <section class="seq-card">
+          <div class="seq-head">
+            <h2>sequence_02</h2>
+            <div class="badges">
+              <span class="badge blue">Cờ: 0</span>
+              <span class="badge amber">Ô nghi ngờ: 0/60</span>
+              <span class="badge green">Tối thiểu cần mở: 0 lượt</span>
+            </div>
+          </div>
+          <div class="grid-wrap">
+            <table class="traffic">
+              <thead><tr><th>Cam\Fr</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th></tr></thead>
+              <tbody><tr><th>cam01</th><td class="cell green" title="cam01 f0: all=1.6px | xe đỗ=1.5px | xe chạy=2.6px | gap=1.1px">2</td><td class="cell green" title="cam01 f1: all=3.0px | xe đỗ=2.7px | xe chạy=4.6px | gap=1.9px">3</td><td class="cell green" title="cam01 f2: all=2.7px | xe đỗ=1.7px | xe chạy=3.3px | gap=1.6px">3</td><td class="cell green" title="cam01 f3: all=1.3px | xe đỗ=1.1px | xe chạy=2.2px | gap=1.0px">1</td><td class="cell green" title="cam01 f4: all=2.3px | xe đỗ=2.3px | xe chạy=2.4px | gap=0.1px">2</td><td class="cell green" title="cam01 f5: all=2.4px | xe đỗ=1.6px | xe chạy=2.6px | gap=1.0px">2</td><td class="cell green" title="cam01 f6: all=1.8px | xe đỗ=1.8px | xe chạy=1.7px | gap=-0.1px">2</td><td class="cell green" title="cam01 f7: all=1.5px | xe đỗ=1.4px | xe chạy=1.9px | gap=0.5px">2</td><td class="cell green" title="cam01 f8: all=1.5px | xe đỗ=1.2px | xe chạy=3.5px | gap=2.3px">2</td><td class="cell green" title="cam01 f9: all=3.1px | xe đỗ=2.4px | xe chạy=3.6px | gap=1.2px">3</td><td class="cell green" title="cam01 f10: all=1.6px | xe đỗ=1.7px | xe chạy=1.3px | gap=-0.3px">2</td><td class="cell green" title="cam01 f11: all=2.7px | xe đỗ=2.2px | xe chạy=3.1px | gap=0.9px">3</td><td class="cell green" title="cam01 f12: all=0.6px | xe đỗ=0.4px | xe chạy=0.6px | gap=0.3px">1</td><td class="cell green" title="cam01 f13: all=1.9px | xe đỗ=2.2px | xe chạy=1.7px | gap=-0.5px">2</td><td class="cell green" title="cam01 f14: all=1.6px | xe đỗ=1.5px | xe chạy=1.9px | gap=0.4px">2</td><td class="cell green" title="cam01 f15: all=2.4px | xe đỗ=2.6px | xe chạy=1.8px | gap=-0.8px">2</td><td class="cell green" title="cam01 f16: all=0.9px | xe đỗ=0.8px | xe chạy=1.7px | gap=0.9px">1</td><td class="cell green" title="cam01 f17: all=1.7px | xe đỗ=1.7px | xe chạy=1.8px | gap=0.1px">2</td><td class="cell green" title="cam01 f18: all=3.2px | xe đỗ=2.7px | xe chạy=3.6px | gap=0.9px">3</td><td class="cell green" title="cam01 f19: all=2.9px | xe đỗ=2.8px | xe chạy=3.1px | gap=0.3px">3</td></tr><tr><th>cam03</th><td class="cell green" title="cam03 f0: all=2.0px | xe đỗ=1.9px | xe chạy=3.2px | gap=1.4px">2</td><td class="cell green" title="cam03 f1: all=3.6px | xe đỗ=1.1px | xe chạy=5.6px | gap=4.5px">4</td><td class="cell green" title="cam03 f2: all=3.4px | xe đỗ=0.4px | xe chạy=4.1px | gap=3.7px">3</td><td class="cell green" title="cam03 f3: all=2.3px | xe đỗ=2.5px | xe chạy=2.2px | gap=-0.3px">2</td><td class="cell green" title="cam03 f4: all=3.3px | xe đỗ=3.3px | xe chạy=3.8px | gap=0.5px">3</td><td class="cell green" title="cam03 f5: all=2.7px | xe đỗ=2.0px | xe chạy=3.2px | gap=1.2px">3</td><td class="cell green" title="cam03 f6: all=2.3px | xe đỗ=2.2px | xe chạy=2.6px | gap=0.3px">2</td><td class="cell green" title="cam03 f7: all=2.9px | xe đỗ=2.9px | xe chạy=2.6px | gap=-0.3px">3</td><td class="cell green" title="cam03 f8: all=2.2px | xe đỗ=1.6px | xe chạy=4.5px | gap=3.0px">2</td><td class="cell green" title="cam03 f9: all=3.4px | xe đỗ=3.0px | xe chạy=3.8px | gap=0.8px">3</td><td class="cell green" title="cam03 f10: all=1.4px | xe đỗ=1.4px | xe chạy=1.4px | gap=-0.0px">1</td><td class="cell green" title="cam03 f11: all=2.4px | xe đỗ=1.3px | xe chạy=3.4px | gap=2.1px">2</td><td class="cell green" title="cam03 f12: all=1.0px | xe đỗ=0.7px | xe chạy=1.7px | gap=1.1px">1</td><td class="cell green" title="cam03 f13: all=1.4px | xe đỗ=2.8px | xe chạy=0.9px | gap=-1.9px">1</td><td class="cell green" title="cam03 f14: all=1.5px | xe đỗ=1.0px | xe chạy=2.5px | gap=1.5px">2</td><td class="cell green" title="cam03 f15: all=1.9px | xe đỗ=1.6px | xe chạy=2.2px | gap=0.7px">2</td><td class="cell green" title="cam03 f16: all=0.8px | xe đỗ=0.9px | xe chạy=0.8px | gap=-0.1px">1</td><td class="cell green" title="cam03 f17: all=2.2px | xe đỗ=2.3px | xe chạy=1.6px | gap=-0.7px">2</td><td class="cell green" title="cam03 f18: all=3.3px | xe đỗ=4.1px | xe chạy=2.7px | gap=-1.4px">3</td><td class="cell green" title="cam03 f19: all=3.4px | xe đỗ=3.4px | xe chạy=3.3px | gap=-0.1px">3</td></tr><tr><th>cam05</th><td class="cell green" title="cam05 f0: all=2.4px | xe đỗ=2.4px | xe chạy=2.6px | gap=0.2px">2</td><td class="cell green" title="cam05 f1: all=4.1px | xe đỗ=1.3px | xe chạy=5.7px | gap=4.3px">4</td><td class="cell green" title="cam05 f2: all=2.2px | xe đỗ=1.7px | xe chạy=4.0px | gap=2.3px">2</td><td class="cell green" title="cam05 f3: all=2.0px | xe đỗ=2.0px | xe chạy=2.1px | gap=0.1px">2</td><td class="cell green" title="cam05 f4: all=2.8px | xe đỗ=2.7px | xe chạy=4.1px | gap=1.5px">3</td><td class="cell green" title="cam05 f5: all=2.9px | xe đỗ=2.3px | xe chạy=2.9px | gap=0.6px">3</td><td class="cell green" title="cam05 f6: all=2.8px | xe đỗ=2.9px | xe chạy=2.8px | gap=-0.1px">3</td><td class="cell green" title="cam05 f7: all=2.5px | xe đỗ=2.4px | xe chạy=2.5px | gap=0.0px">2</td><td class="cell green" title="cam05 f8: all=1.5px | xe đỗ=1.1px | xe chạy=3.9px | gap=2.7px">2</td><td class="cell green" title="cam05 f9: all=2.9px | xe đỗ=2.4px | xe chạy=3.8px | gap=1.3px">3</td><td class="cell green" title="cam05 f10: all=2.7px | xe đỗ=3.8px | xe chạy=2.2px | gap=-1.6px">3</td><td class="cell green" title="cam05 f11: all=2.3px | xe đỗ=1.6px | xe chạy=2.4px | gap=0.8px">2</td><td class="cell green" title="cam05 f12: all=1.5px | xe đỗ=2.0px | xe chạy=1.5px | gap=-0.5px">1</td><td class="cell green" title="cam05 f13: all=2.2px | xe đỗ=2.6px | xe chạy=0.9px | gap=-1.7px">2</td><td class="cell green" title="cam05 f14: all=2.7px | xe đỗ=2.4px | xe chạy=3.2px | gap=0.8px">3</td><td class="cell green" title="cam05 f15: all=2.1px | xe đỗ=2.4px | xe chạy=2.1px | gap=-0.3px">2</td><td class="cell green" title="cam05 f16: all=1.4px | xe đỗ=1.1px | xe chạy=1.4px | gap=0.4px">1</td><td class="cell green" title="cam05 f17: all=1.7px | xe đỗ=1.7px | xe chạy=1.7px | gap=0.0px">2</td><td class="cell green" title="cam05 f18: all=2.8px | xe đỗ=2.5px | xe chạy=2.8px | gap=0.3px">3</td><td class="cell green" title="cam05 f19: all=2.4px | xe đỗ=2.8px | xe chạy=1.8px | gap=-1.0px">2</td></tr></tbody>
+            </table>
+          </div>
+          <div class="cols">
+            <div class="panel">
+              <h3>Bác sĩ Cảm biến & Tự ước lượng góc/trễ</h3>
+              <ul><li>Cả 3 camera đạt chuẩn (không có bước nhảy calibration hay đồng bộ).</li></ul>
+            </div>
+            <div class="panel">
+              <h3>Gợi ý sửa Nhãn 3D & Định tuyến CVAT</h3>
+              <ul><li>Không có lỗi cuboid cần sửa.</li></ul>
+              <p class="triage"><b>Hàng đợi mở ảnh đề xuất:</b> 0 lượt (sạch toàn bộ)</p>
+            </div>
+          </div>
+        </section>
+        <section class="seq-card">
+          <div class="seq-head">
+            <h2>sequence_03</h2>
+            <div class="badges">
+              <span class="badge blue">Cờ: 4</span>
+              <span class="badge amber">Ô nghi ngờ: 10/60</span>
+              <span class="badge green">Tối thiểu cần mở: 5 lượt</span>
+            </div>
+          </div>
+          <div class="grid-wrap">
+            <table class="traffic">
+              <thead><tr><th>Cam\Fr</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th></tr></thead>
+              <tbody><tr><th>cam01</th><td class="cell green" title="cam01 f0: all=1.8px | xe đỗ=2.1px | xe chạy=0.8px | gap=-1.3px">2</td><td class="cell green" title="cam01 f1: all=2.2px | xe đỗ=1.6px | xe chạy=3.1px | gap=1.5px">2</td><td class="cell green" title="cam01 f2: all=2.2px | xe đỗ=2.5px | xe chạy=2.0px | gap=-0.5px">2</td><td class="cell green" title="cam01 f3: all=1.4px | xe đỗ=1.4px | xe chạy=1.3px | gap=-0.1px">1</td><td class="cell green" title="cam01 f4: all=1.4px | xe đỗ=2.0px | xe chạy=0.7px | gap=-1.3px">1</td><td class="cell green" title="cam01 f5: all=2.7px | xe đỗ=3.0px | xe chạy=2.4px | gap=-0.6px">3</td><td class="cell green" title="cam01 f6: all=1.9px | xe đỗ=1.9px | xe chạy=2.0px | gap=0.1px">2</td><td class="cell green" title="cam01 f7: all=2.5px | xe đỗ=2.5px | xe chạy=2.0px | gap=-0.5px">2</td><td class="cell green" title="cam01 f8: all=1.6px | xe đỗ=1.6px | xe chạy=1.6px | gap=0.0px">2</td><td class="cell green" title="cam01 f9: all=2.3px | xe đỗ=2.4px | xe chạy=1.6px | gap=-0.8px">2</td><td class="cell green" title="cam01 f10: all=1.6px | xe đỗ=2.0px | xe chạy=1.0px | gap=-1.0px">2</td><td class="cell green" title="cam01 f11: all=2.0px | xe đỗ=2.1px | xe chạy=2.0px | gap=-0.0px">2</td><td class="cell green" title="cam01 f12: all=1.3px | xe đỗ=2.6px | xe chạy=1.3px | gap=-1.3px">1</td><td class="cell green" title="cam01 f13: all=1.9px | xe đỗ=2.2px | xe chạy=1.9px | gap=-0.3px">2</td><td class="cell green" title="cam01 f14: all=1.8px | xe đỗ=2.0px | xe chạy=0.4px | gap=-1.5px">2</td><td class="cell green" title="cam01 f15: all=2.1px | xe đỗ=2.5px | xe chạy=1.0px | gap=-1.5px">2</td><td class="cell green" title="cam01 f16: all=2.2px | xe đỗ=2.6px | xe chạy=1.9px | gap=-0.7px">2</td><td class="cell green" title="cam01 f17: all=2.2px | xe đỗ=2.4px | xe chạy=1.1px | gap=-1.3px">2</td><td class="cell green" title="cam01 f18: all=1.4px | xe đỗ=1.5px | xe chạy=0.6px | gap=-0.9px">1</td><td class="cell green" title="cam01 f19: all=2.0px | xe đỗ=2.2px | xe chạy=2.0px | gap=-0.3px">2</td></tr><tr><th>cam03</th><td class="cell green" title="cam03 f0: all=2.4px | xe đỗ=1.9px | xe chạy=2.6px | gap=0.7px">2</td><td class="cell green" title="cam03 f1: all=1.9px | xe đỗ=1.3px | xe chạy=3.1px | gap=1.8px">2</td><td class="cell green" title="cam03 f2: all=2.4px | xe đỗ=1.9px | xe chạy=2.6px | gap=0.7px">2</td><td class="cell green" title="cam03 f3: all=1.5px | xe đỗ=1.5px | xe chạy=1.9px | gap=0.4px">1</td><td class="cell green" title="cam03 f4: all=1.6px | xe đỗ=1.8px | xe chạy=0.9px | gap=-0.9px">2</td><td class="cell green" title="cam03 f5: all=2.4px | xe đỗ=2.4px | xe chạy=2.4px | gap=-0.0px">2</td><td class="cell green" title="cam03 f6: all=2.5px | xe đỗ=2.8px | xe chạy=2.5px | gap=-0.4px">3</td><td class="cell green" title="cam03 f7: all=2.5px | xe đỗ=1.9px | xe chạy=3.3px | gap=1.4px">3</td><td class="cell green" title="cam03 f8: all=1.9px | xe đỗ=1.8px | xe chạy=1.9px | gap=0.1px">2</td><td class="cell green" title="cam03 f9: all=2.3px | xe đỗ=2.0px | xe chạy=2.5px | gap=0.5px">2</td><td class="cell green" title="cam03 f10: all=1.7px | xe đỗ=2.1px | xe chạy=1.1px | gap=-0.9px">2</td><td class="cell green" title="cam03 f11: all=2.3px | xe đỗ=2.5px | xe chạy=2.0px | gap=-0.4px">2</td><td class="cell green" title="cam03 f12: all=1.7px | xe đỗ=1.7px | xe chạy=2.3px | gap=0.6px">2</td><td class="cell green" title="cam03 f13: all=2.7px | xe đỗ=3.1px | xe chạy=1.3px | gap=-1.8px">3</td><td class="cell green" title="cam03 f14: all=1.8px | xe đỗ=1.9px | xe chạy=1.3px | gap=-0.5px">2</td><td class="cell green" title="cam03 f15: all=2.4px | xe đỗ=2.7px | xe chạy=1.5px | gap=-1.2px">2</td><td class="cell green" title="cam03 f16: all=2.3px | xe đỗ=2.5px | xe chạy=2.3px | gap=-0.2px">2</td><td class="cell green" title="cam03 f17: all=1.1px | xe đỗ=1.1px | xe chạy=3.1px | gap=2.0px">1</td><td class="cell green" title="cam03 f18: all=2.1px | xe đỗ=1.5px | xe chạy=3.6px | gap=2.2px">2</td><td class="cell green" title="cam03 f19: all=2.3px | xe đỗ=2.5px | xe chạy=2.3px | gap=-0.3px">2</td></tr><tr><th>cam05</th><td class="cell amber" title="cam05 f0: all=4.4px | xe đỗ=1.6px | xe chạy=15.0px | gap=13.4px">4</td><td class="cell amber" title="cam05 f1: all=3.3px | xe đỗ=1.9px | xe chạy=15.0px | gap=13.0px">3</td><td class="cell amber" title="cam05 f2: all=6.6px | xe đỗ=3.5px | xe chạy=14.6px | gap=11.1px">7</td><td class="cell amber" title="cam05 f3: all=3.3px | xe đỗ=1.7px | xe chạy=15.5px | gap=13.8px">3</td><td class="cell amber" title="cam05 f4: all=6.0px | xe đỗ=2.3px | xe chạy=14.9px | gap=12.6px">6</td><td class="cell amber" title="cam05 f5: all=3.8px | xe đỗ=2.4px | xe chạy=10.6px | gap=8.2px">4</td><td class="cell amber" title="cam05 f6: all=4.0px | xe đỗ=3.4px | xe chạy=9.7px | gap=6.3px">4</td><td class="cell amber" title="cam05 f7: all=2.9px | xe đỗ=1.5px | xe chạy=8.8px | gap=7.3px">3</td><td class="cell amber" title="cam05 f8: all=4.3px | xe đỗ=2.2px | xe chạy=10.0px | gap=7.8px">4</td><td class="cell amber" title="cam05 f9: all=2.7px | xe đỗ=1.7px | xe chạy=9.4px | gap=7.7px">3</td><td class="cell green" title="cam05 f10: all=3.8px | xe đỗ=2.2px | xe chạy=6.3px | gap=4.1px">4</td><td class="cell yellow" title="cam05 f11: all=3.9px | xe đỗ=1.4px | xe chạy=7.3px | gap=5.8px">4</td><td class="cell green" title="cam05 f12: all=4.1px | xe đỗ=3.0px | xe chạy=5.2px | gap=2.2px">4</td><td class="cell green" title="cam05 f13: all=3.4px | xe đỗ=2.5px | xe chạy=7.0px | gap=4.5px">3</td><td class="cell green" title="cam05 f14: all=3.0px | xe đỗ=1.6px | xe chạy=4.4px | gap=2.8px">3</td><td class="cell green" title="cam05 f15: all=3.8px | xe đỗ=3.0px | xe chạy=4.8px | gap=1.8px">4</td><td class="cell green" title="cam05 f16: all=3.6px | xe đỗ=2.4px | xe chạy=3.8px | gap=1.4px">4</td><td class="cell green" title="cam05 f17: all=1.9px | xe đỗ=1.6px | xe chạy=3.0px | gap=1.4px">2</td><td class="cell green" title="cam05 f18: all=3.3px | xe đỗ=2.6px | xe chạy=4.6px | gap=2.0px">3</td><td class="cell green" title="cam05 f19: all=1.6px | xe đỗ=1.6px | xe chạy=4.2px | gap=2.6px">2</td></tr></tbody>
+            </table>
+          </div>
+          <div class="cols">
+            <div class="panel">
+              <h3>Bác sĩ Cảm biến & Tự ước lượng góc/trễ</h3>
+              <ul><li><b>cam05 (f0–9) — Đồng bộ thời gian (SNS/PRC):</b> Độ trễ ước lượng +210 ms | Xe chạy 12.48→2.07 px</li></ul>
+            </div>
+            <div class="panel">
+              <h3>Gợi ý sửa Nhãn 3D & Định tuyến CVAT</h3>
+              <ul><li><b>track 2 (f6–9) [LBL]:</b> yaw_flip (0°) → <span class='fix'>Xoay bù ±180° về hướng ổn định: yaw = -180°</span></li><li><b>track 4 (f11→12) [LBL]:</b> implied_speed (84 m/s, gia tốc ~834 m/s²) → <span class='fix'>Kiểm tra tráo ID tại (23.0,5.4) ↔ (31.5,5.3)</span></li><li><b>track 6 (f11→12) [LBL]:</b> implied_speed (84 m/s, gia tốc ~835 m/s²) → <span class='fix'>Kiểm tra tráo ID tại (31.5,5.3) ↔ (23.1,5.3)</span></li></ul>
+              <p class="triage"><b>Hàng đợi mở ảnh đề xuất:</b> cam05 f0, cam01 f5, cam01 f6, cam01 f11, cam01 f12</p>
+            </div>
+          </div>
+        </section>
+        <section class="seq-card">
+          <div class="seq-head">
+            <h2>sequence_04</h2>
+            <div class="badges">
+              <span class="badge blue">Cờ: 2</span>
+              <span class="badge amber">Ô nghi ngờ: 0/60</span>
+              <span class="badge green">Tối thiểu cần mở: 2 lượt</span>
+            </div>
+          </div>
+          <div class="grid-wrap">
+            <table class="traffic">
+              <thead><tr><th>Cam\Fr</th><th>0</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th></tr></thead>
+              <tbody><tr><th>cam01</th><td class="cell green" title="cam01 f0: all=3.5px | xe đỗ=6.9px | xe chạy=2.5px | gap=-4.4px">3</td><td class="cell green" title="cam01 f1: all=3.1px | xe đỗ=3.4px | xe chạy=3.1px | gap=-0.3px">3</td><td class="cell green" title="cam01 f2: all=2.3px | xe đỗ=2.1px | xe chạy=4.0px | gap=2.0px">2</td><td class="cell green" title="cam01 f3: all=1.7px | xe đỗ=2.2px | xe chạy=1.7px | gap=-0.5px">2</td><td class="cell green" title="cam01 f4: all=2.6px | xe đỗ=2.6px | xe chạy=2.8px | gap=0.2px">3</td><td class="cell green" title="cam01 f5: all=2.4px | xe đỗ=1.7px | xe chạy=2.6px | gap=0.9px">2</td><td class="cell green" title="cam01 f6: all=2.3px | xe đỗ=3.9px | xe chạy=2.2px | gap=-1.6px">2</td><td class="cell green" title="cam01 f7: all=2.1px | xe đỗ=2.3px | xe chạy=2.0px | gap=-0.3px">2</td><td class="cell green" title="cam01 f8: all=2.0px | xe đỗ=1.9px | xe chạy=2.4px | gap=0.6px">2</td><td class="cell green" title="cam01 f9: all=2.3px | xe đỗ=2.7px | xe chạy=1.5px | gap=-1.2px">2</td><td class="cell green" title="cam01 f10: all=2.2px | xe đỗ=2.5px | xe chạy=1.8px | gap=-0.7px">2</td><td class="cell green" title="cam01 f11: all=2.3px | xe đỗ=2.3px | xe chạy=2.7px | gap=0.4px">2</td><td class="cell green" title="cam01 f12: all=3.2px | xe đỗ=3.2px | xe chạy=3.2px | gap=0.0px">3</td><td class="cell green" title="cam01 f13: all=2.4px | xe đỗ=2.4px | xe chạy=3.3px | gap=0.9px">2</td><td class="cell green" title="cam01 f14: all=4.1px | xe đỗ=4.1px | xe chạy=3.6px | gap=-0.5px">4</td><td class="cell green" title="cam01 f15: all=2.4px | xe đỗ=2.4px | xe chạy=2.8px | gap=0.4px">2</td><td class="cell green" title="cam01 f16: all=2.0px | xe đỗ=2.0px | xe chạy=6.0px | gap=4.0px">2</td><td class="cell green" title="cam01 f17: all=2.5px | xe đỗ=2.9px | xe chạy=2.1px | gap=-0.8px">3</td><td class="cell green" title="cam01 f18: all=3.8px | xe đỗ=4.6px | xe chạy=1.5px | gap=-3.1px">4</td><td class="cell green" title="cam01 f19: all=2.4px | xe đỗ=3.3px | xe chạy=1.4px | gap=-1.8px">2</td></tr><tr><th>cam03</th><td class="cell green" title="cam03 f0: all=1.7px | xe đỗ=1.4px | xe chạy=2.5px | gap=1.1px">2</td><td class="cell green" title="cam03 f1: all=2.4px | xe đỗ=1.4px | xe chạy=3.5px | gap=2.1px">2</td><td class="cell green" title="cam03 f2: all=2.9px | xe đỗ=2.9px | xe chạy=4.4px | gap=1.5px">3</td><td class="cell green" title="cam03 f3: all=2.3px | xe đỗ=1.4px | xe chạy=2.6px | gap=1.2px">2</td><td class="cell green" title="cam03 f4: all=2.6px | xe đỗ=2.6px | xe chạy=3.7px | gap=1.1px">3</td><td class="cell green" title="cam03 f5: all=2.2px | xe đỗ=1.8px | xe chạy=3.7px | gap=1.9px">2</td><td class="cell green" title="cam03 f6: all=3.0px | xe đỗ=2.8px | xe chạy=3.1px | gap=0.3px">3</td><td class="cell green" title="cam03 f7: all=2.6px | xe đỗ=2.4px | xe chạy=2.8px | gap=0.4px">3</td><td class="cell green" title="cam03 f8: all=2.3px | xe đỗ=2.1px | xe chạy=3.6px | gap=1.5px">2</td><td class="cell green" title="cam03 f9: all=1.5px | xe đỗ=1.5px | xe chạy=1.1px | gap=-0.4px">1</td><td class="cell green" title="cam03 f10: all=1.9px | xe đỗ=1.9px | xe chạy=2.3px | gap=0.4px">2</td><td class="cell green" title="cam03 f11: all=2.3px | xe đỗ=0.9px | xe chạy=3.4px | gap=2.6px">2</td><td class="cell green" title="cam03 f12: all=3.2px | xe đỗ=2.3px | xe chạy=3.3px | gap=1.0px">3</td><td class="cell green" title="cam03 f13: all=1.7px | xe đỗ=1.7px | xe chạy=3.1px | gap=1.3px">2</td><td class="cell green" title="cam03 f14: all=1.8px | xe đỗ=1.8px | xe chạy=2.8px | gap=1.1px">2</td><td class="cell green" title="cam03 f15: all=2.2px | xe đỗ=1.1px | xe chạy=2.9px | gap=1.8px">2</td><td class="cell green" title="cam03 f16: all=1.8px | xe đỗ=1.8px | xe chạy=5.0px | gap=3.2px">2</td><td class="cell green" title="cam03 f17: all=2.0px | xe đỗ=2.3px | xe chạy=1.5px | gap=-0.8px">2</td><td class="cell green" title="cam03 f18: all=2.3px | xe đỗ=2.4px | xe chạy=2.2px | gap=-0.2px">2</td><td class="cell green" title="cam03 f19: all=1.6px | xe đỗ=1.5px | xe chạy=1.7px | gap=0.2px">2</td></tr><tr><th>cam05</th><td class="cell green" title="cam05 f0: all=4.1px | xe đỗ=4.4px | xe chạy=3.0px | gap=-1.4px">4</td><td class="cell green" title="cam05 f1: all=4.3px | xe đỗ=5.0px | xe chạy=3.3px | gap=-1.7px">4</td><td class="cell green" title="cam05 f2: all=2.7px | xe đỗ=2.1px | xe chạy=5.0px | gap=2.9px">3</td><td class="cell green" title="cam05 f3: all=2.8px | xe đỗ=2.4px | xe chạy=2.8px | gap=0.4px">3</td><td class="cell green" title="cam05 f4: all=2.1px | xe đỗ=1.9px | xe chạy=2.3px | gap=0.4px">2</td><td class="cell green" title="cam05 f5: all=2.7px | xe đỗ=2.3px | xe chạy=3.1px | gap=0.8px">3</td><td class="cell green" title="cam05 f6: all=4.4px | xe đỗ=4.7px | xe chạy=4.4px | gap=-0.3px">4</td><td class="cell green" title="cam05 f7: all=2.4px | xe đỗ=2.3px | xe chạy=2.6px | gap=0.3px">2</td><td class="cell green" title="cam05 f8: all=3.8px | xe đỗ=3.5px | xe chạy=3.9px | gap=0.4px">4</td><td class="cell green" title="cam05 f9: all=3.0px | xe đỗ=3.0px | xe chạy=2.4px | gap=-0.6px">3</td><td class="cell green" title="cam05 f10: all=3.3px | xe đỗ=4.2px | xe chạy=2.7px | gap=-1.5px">3</td><td class="cell green" title="cam05 f11: all=2.9px | xe đỗ=4.7px | xe chạy=2.9px | gap=-1.8px">3</td><td class="cell green" title="cam05 f12: all=2.9px | xe đỗ=2.9px | xe chạy=2.2px | gap=-0.8px">3</td><td class="cell green" title="cam05 f13: all=2.0px | xe đỗ=2.7px | xe chạy=1.2px | gap=-1.4px">2</td><td class="cell green" title="cam05 f14: all=2.9px | xe đỗ=3.8px | xe chạy=1.3px | gap=-2.6px">3</td><td class="cell green" title="cam05 f15: all=2.6px | xe đỗ=3.2px | xe chạy=1.4px | gap=-1.8px">3</td><td class="cell green" title="cam05 f16: all=2.2px | xe đỗ=3.0px | xe chạy=2.2px | gap=-0.9px">2</td><td class="cell green" title="cam05 f17: all=3.3px | xe đỗ=5.3px | xe chạy=1.0px | gap=-4.3px">3</td><td class="cell green" title="cam05 f18: all=1.9px | xe đỗ=3.3px | xe chạy=1.9px | gap=-1.4px">2</td><td class="cell green" title="cam05 f19: all=2.1px | xe đỗ=2.4px | xe chạy=1.3px | gap=-1.0px">2</td></tr></tbody>
+            </table>
+          </div>
+          <div class="cols">
+            <div class="panel">
+              <h3>Bác sĩ Cảm biến & Tự ước lượng góc/trễ</h3>
+              <ul><li>Cả 3 camera đạt chuẩn (không có bước nhảy calibration hay đồng bộ).</li></ul>
+            </div>
+            <div class="panel">
+              <h3>Gợi ý sửa Nhãn 3D & Định tuyến CVAT</h3>
+              <ul><li><b>track 5 (f0–19) [LBL]:</b> size_plausible (l=9.50 w=1.77 h=1.50) → <span class='fix'>Thu gọn l về khoảng 2–98% cụm điểm LiDAR: ~4.77 m (378 điểm)</span></li><li><b>track 90 (f4–11) [MDL/LBL]:</b> no_support (pts=[0, 0, 0, 0, 0, 0, 0, 0]; 2D–3D IoU=0.038) → <span class='fix'>Xóa box ma (0 điểm LiDAR &amp; IoU 2D–3D ≈ 0)</span></li></ul>
+              <p class="triage"><b>Hàng đợi mở ảnh đề xuất:</b> cam01 f0, cam01 f4</p>
+            </div>
+          </div>
+        </section>
+</main>
+</body>
+</html>
