@@ -1,0 +1,14 @@
+# Nhóm Hải Đăng · CP2. Mẫu gồm 41 track thuộc sequence 01–04.
+# Thống kê theo track lấy từ bốn bảng track_health. Thống kê theo frame dùng cùng cách tính với fusion_checks_l2.py.
+calib_deg: 0.5          # lý do: tiêu chí lô cố định, tương đương 8,73 px ở tâm ảnh với tiêu cự 1000 px.
+calib_min_frames: 3     # lý do: 40/41 track có đủ 20 frame. Độ lệch trung vị theo camera vượt 0,5° trong một chuỗi 12 frame; yêu cầu 3 frame liên tiếp vẫn giữ chuỗi này và lọc dao động 1–2 frame.
+moving_px: 6.0          # lý do: chênh lệch trung vị xe chạy trừ xe đỗ có phân vị 95 là 4,47 px trên 240 cặp camera–frame. Có 10/240 cặp vượt 6 px, lớn nhất 13,79 px.
+moving_speed_ms: 1.0    # lý do: tốc độ trung vị của 25/41 track nằm trong khoảng 0–0,75 m/s; 16 track còn lại đạt 6,77–13,36 m/s. Mốc 1 m/s nằm giữa hai nhóm.
+size_cv: 0.05           # lý do: 40/41 track có size_cv ≤ 0,0210, một track đạt 0,1111. Với tham số 0,05, luật đánh dấu khi một kích thước lệch hơn 10% so với trung vị ba frame đầu.
+yaw_jump_deg: 120       # lý do: 40/41 track có bước nhảy yaw lớn nhất bằng 0°, một track đạt 180°. Mốc 120° giữ được tín hiệu lật hướng.
+v_max_car_ms: 50        # lý do: tốc độ trung vị theo track cao nhất là 13,36 m/s. Trong 767 bước liên frame, 765 bước ≤ 14,07 m/s và hai bước > 84 m/s; 50 m/s tách hai cụm.
+no_support_frames: 3    # lý do: track 90 của sequence 04 kéo dài 8 frame và thiếu điểm cả 8 frame. Chọn 3 frame liên tiếp để giữ tín hiệu kéo dài và bỏ qua thiếu điểm thoáng qua.
+min_points: 10          # lý do: sau khi lọc điểm sát mặt đường, chỉ một chuỗi trong bốn sequence có dưới 10 điểm/cuboid, kéo dài 8 frame.
+match_gate_px: 120
+car_size_range: {l: [3.0, 6.0], w: [1.4, 2.3], h: [1.2, 2.2]}
+rules_on: [calib_step, moving_only, size_plausible, size_drift, implied_speed, no_support]
