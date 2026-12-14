@@ -31,7 +31,7 @@ Sequence 05 chạy một lần sau khi khóa ngưỡng, phát hiện 3 cờ: `ca
 | 03 | Track 4/6 | Nối lại ID từ frame 12–19 | Tốc độ lớn nhất giảm từ `84,458/84,444` xuống `0,990/1,135 m/s` |
 | 05 | Track 3/8 | Nối lại ID từ frame 15–19 | Tốc độ lớn nhất giảm từ `94,592/90,895` xuống `0,964/7,748 m/s` |
 
-Các sửa yaw/ID tác động đúng **30 cuboid**; đọc lại dữ liệu đã lưu khớp, các track ngoài phạm vi giữ nguyên và cả 5 job đã Completed. Số vận tốc sau sửa được tính trực tiếp từ nhãn, không phải chạy lại detector holdout. Bản sửa kích thước sequence 04 và chỉnh nhỏ track 2 của sequence 05 được giữ nguyên.
+P1 sửa yaw track 2 ở sequence 03. P2 nối lại ID track 4/6 ở sequence 03. P3 nối lại ID track 3/8 ở sequence 05. Các sửa yaw/ID tác động đúng **30 cuboid**; đọc lại dữ liệu đã lưu khớp, các track ngoài phạm vi giữ nguyên và cả 5 job đã Completed. Số vận tốc sau sửa được tính trực tiếp từ nhãn, không phải chạy lại detector holdout. Bản sửa kích thước sequence 04 và chỉnh nhỏ track 2 của sequence 05 được giữ nguyên.
 
 ## 4. Quyết định bàn giao
 

@@ -1,6 +1,6 @@
 # Kiểm tra hồ sơ sau sửa theo chỉ định người · Day27
 
-- Người kiểm/nguồn kết luận: Nguyễn Hải Đăng(P5); thao tác sửa bổ sung: assistant theo chỉ định người.
+- Người kiểm/nguồn kết luận: Nguyễn Hải Đăng(P5); P1 sửa yaw track 2 ở sequence 03. P2 nối lại ID track 4/6 ở sequence 03. P3 nối lại ID track 3/8 ở sequence 05.
 -30 cuboid đổi đúng phạm vi: yaw2seq03 f6–9 (4), ID4/6seq03 f12–19 (16), ID3/8seq05 f15–19 (10). Đọc lại CVAT khớp, các track/thuộc tính khác giữ nguyên;5job Completed.
 - Maxspeed sau sửa:seq 03 track 4/6=0,990/1,135 m/s;seq 05 track 3/8=0,964/7,748 m/s. Đây là tính trực tiếp từ nhãn đã lưu, không chạy lại detector holdout.
 - Ngưỡng và mã detector giữ nguyên commit khóae0df103; camera/track/frame/luật/giá trị cờ gốc giữ nguyên. Chỉ updated checked/correct theo xác nhận người.

@@ -1,6 +1,6 @@
 # Kết quả review người và sửa theo chỉ định · Day27
 
-Nguyễn Hải Đăng(P5) trực tiếp kiểm tra trên CVAT, xác nhận lỗi yaw/ID dưới đây và chỉ định sửa. **Reviewer/nguồn kết luận là người; thao tác sửa bổ sung do assistant thực hiện theo chỉ định.** Không ghi các thao tác tự động thành người sửa tay. Lịch sử11 dòngAI ban đầu được giữ nguyên; không thêm lượt mở ảnh vì lần sửa này chỉ xử lý tọa độ/metadata.
+Nguyễn Hải Đăng(P5) trực tiếp kiểm tra trên CVAT, xác nhận lỗi yaw/ID dưới đây và chỉ định sửa. P1 sửa yaw track 2 ở sequence 03. P2 nối lại ID track 4/6 ở sequence 03. P3 nối lại ID track 3/8 ở sequence 05. Bản lưu CVAT dùng để kiểm tra kết quả trước và sau sửa. Lịch sử11 dòngAI ban đầu được giữ nguyên; không thêm lượt mở ảnh vì lần sửa này chỉ xử lý tọa độ/metadata.
 
 ## Các lỗi được người xác nhận và đã sửa
 

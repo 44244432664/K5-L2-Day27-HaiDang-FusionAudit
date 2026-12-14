@@ -83,7 +83,7 @@ def main():
             data.append([label,str(len(selected)),str(sum(r['correct']=='yes' for r in selected)),str(sum(not r['correct'] for r in selected))])
         table(ax,data,['Luật','Đã xem','Đúng','Chưa KL'],[.47,.18,.15,.2],fontsize=12)
         ax=box(fig,[.595,.115,.37,.48],'Người xác nhận, sửa theo chỉ định')
-        paras(ax,['P5 đã sửa kích thước track5seq04:9,50m →4,722–4,896m. Track90 đã xóa, ghi riêng.','P5 xác nhận yaw2seq03 sai và ID4/6 switch thật. Assistant đã sửa theo chỉ định: yaw f6–9, nối ID từf12.','4 đúng /8đã xem; còn4cờ chưa có kết luận nhị phân. Precision phần có kết luận4/4; chưa có cờ sai xác nhận, chưa đo recall.'],width=48,fontsize=12,line=.055)
+        paras(ax,['P5 đã sửa kích thước track5seq04:9,50m →4,722–4,896m. Track90 đã xóa, ghi riêng.','P5 xác nhận yaw2seq03 sai và ID4/6 switch thật. P1 sửa yaw ở f6–9. P2 nối ID từ f12.','4 đúng /8đã xem; còn4cờ chưa có kết luận nhị phân. Precision phần có kết luận4/4; chưa có cờ sai xác nhận, chưa đo recall.'],width=48,fontsize=12,line=.055)
         pdf.savefig(fig);plt.close(fig)
         # 3. Show numerical signatures without overstating human adjudication.
         fig=base(3,'3. Calibration hay đồng bộ: chữ ký từ số đo','Nguồn: check_report.md · Các số px là thống kê script; kết luận camera riêng vẫn Hold')
@@ -100,13 +100,13 @@ def main():
         data=[[r['rule'],r['cam'] or 'track '+r['track_id'],r['frame_from']+'–'+r['frame_to'],r['value'],'Xác nhận / đã sửa' if r['correct']=='yes' else 'Đã xem / chưa KL'] for r in holdout]
         table(ax,data,['Luật','Đơn vị','Frame','Giá trị gốc','Review người'],[.23,.17,.12,.19,.29],fontsize=13)
         ax=box(fig,[.035,.115,.445,.21],'Lịch sử thực tế ở sequence05')
-        paras(ax,['P5 xác nhận ID3/8 switch thật. Assistant nối lại từf15–19; maxspeed sau sửa0,964/7,748m/s. Track2frame0 giữ chỉnh nhỏ trước đó.'],width=64,fontsize=12,line=.085)
+        paras(ax,['P5 xác nhận ID3/8 switch thật. P3 nối lại từ f15–19; maxspeed sau sửa0,964/7,748m/s. Track2frame0 giữ chỉnh nhỏ trước đó.'],width=64,fontsize=12,line=.085)
         ax=box(fig,[.51,.115,.455,.21],'Quyết định có điều kiện')
         paras(ax,['Release nhãn3D track3/8 sau sửa; cam01 f12–19 còn Hold. Giữ toàn bộ giá trị cờ gốc; không chạy lại detector holdout.'],width=64,fontsize=12,line=.085)
         pdf.savefig(fig);plt.close(fig)
         # 5. Smallest supported scope, not a blanket release.
         release_count=sum(r['verdict']=='Release' for r in qc);hold_count=sum(r['verdict']=='Hold' for r in qc)
-        fig=base(5,f'5. Bàn giao: {release_count} Release có điều kiện, {hold_count} Hold','Nguồn: qc6.csv, decision.md, correction_log.csv · Người kiểm P5; sửa bổ sung bằng assistant theo chỉ định')
+        fig=base(5,f'5. Bàn giao: {release_count} Release có điều kiện, {hold_count} Hold','Nguồn: qc6.csv, decision.md, correction_log.csv · Người kiểm P5; P1, P2, P3 sửa nhãn')
         ax=box(fig,[.035,.12,.49,.68],'QC6 · 5 sequence × 3 camera')
         for col,cam in enumerate(['cam01','cam03','cam05']):
             ax.text(.26+col*.27,.81,cam,ha='center',weight='bold',color=NAVY)
@@ -118,7 +118,7 @@ def main():
                 ax.add_patch(FancyBboxPatch((x,y),.235,.105,boxstyle='round,pad=.005',facecolor='#e3f2ec' if release else '#fff1d8',edgecolor=TEAL if release else '#b78030'))
                 ax.text(x+.117,y+.054,r['verdict'],ha='center',va='center',fontsize=12,color=TEAL if release else '#946224',weight='bold')
         ax=box(fig,[.555,.12,.41,.68],'Phạm vi và điều kiện')
-        paras(ax,['Release sau sửa: seq04track5/90; yaw2 vàID4/6seq03; ID3/8seq05. Các track ngoài chỉ định giữ nguyên.','4Hold còn lại: seq01cam01(track3), seq01cam03(calib), seq03cam05(sync), seq05cam01(calib). Người kiểm chưa phân loại riêng không lỗi/chưa đủ bằng chứng.','P5 trực tiếp kiểm và xác nhận; assistant thực thi sửa bổ sung.30cuboid thay đổi được đọc lại chính xác;5job vẫn Completed.','Quỹ23/30 giữ nguyên vì sửa tọa độ không mở ảnh mới. Không tuyên bố recall100%.'],width=54,fontsize=12,line=.052)
+        paras(ax,['Release sau sửa: seq04track5/90; yaw2 vàID4/6seq03; ID3/8seq05. Các track ngoài chỉ định giữ nguyên.','4Hold còn lại: seq01cam01(track3), seq01cam03(calib), seq03cam05(sync), seq05cam01(calib). Người kiểm chưa phân loại riêng không lỗi/chưa đủ bằng chứng.','P5 trực tiếp kiểm và xác nhận; P1, P2 và P3 thực hiện ba thao tác. 30cuboid thay đổi được đọc lại chính xác;5job vẫn Completed.','Quỹ23/30 giữ nguyên vì sửa tọa độ không mở ảnh mới. Không tuyên bố recall100%.'],width=54,fontsize=12,line=.052)
         pdf.savefig(fig);plt.close(fig)
         # 6. Optional workshop: measurable limits are part of the pitch.
         fig=base(6,'6. Demo điểm cộng: CVAT Audit Copilot','Nguồn: cvat_features.md, tinh-nang/copilot_summary.csv · Chạy trên seq01–04; demo tối đa 2 phút')

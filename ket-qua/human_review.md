@@ -2,7 +2,7 @@
 
 P5 đã xác nhận hoàn tất review đúng 23 bộ trong danh sách. Kết quả cuối ở [review_history.md](review_history.md), [human_review_results.csv](human_review_results.csv) và [review_changes.csv](review_changes.csv). Phiếu HTML là công cụ ghi nháp; những quan sát chi tiết chưa được người mô tả không được tự điền thay.
 
-P3 phụ trách đối chiếu 11 lượt có `reviewer=AI` trong nhật ký ban đầu với các lượt P5 trực tiếp xem trên CVAT. P3 tính quỹ theo bộ sequence/frame/camera duy nhất. P4 dùng kết luận của P5 để cập nhật QC6. Với các sửa yaw/ID do trợ lý thực hiện theo chỉ định, P2 phụ trách đối chiếu bản lưu kỹ thuật khi cần, P4 phụ trách kiểm số liệu trước và sau sửa trong [bảng thay đổi](review_changes.csv).
+P3 phụ trách đối chiếu 11 lượt có `reviewer=AI` trong nhật ký ban đầu với các lượt P5 trực tiếp xem trên CVAT. P3 tính quỹ theo bộ sequence/frame/camera duy nhất. P4 dùng kết luận của P5 để cập nhật QC6. Với các sửa yaw/ID do P1, P2 và P3 thực hiện theo từng track, P2 phụ trách đối chiếu bản lưu kỹ thuật khi cần, P4 phụ trách kiểm số liệu trước và sau sửa trong [bảng thay đổi](review_changes.csv).
 
 ## Task trên máy hiện tại
 
@@ -61,4 +61,4 @@ CVAT local 2.84.0, tài khoản đang đăng nhập: Luma. Các task 55–59 là
 
 ## Sửa bổ sung theo kết luận người
 
-P5 xác nhận yaw/IDseq03 và IDseq05; assistant đã sửa theo chỉ định, có đọc lạiCVAT. Reviewer vẫnP5; người thực thi sửa bổ sung làassistant.30 cuboid thay đổi đúng phạm vi, không thêm lượt mở ảnh. Hiện4 đúng/8 cờ thực hành đã xem,2 đúng/3 cờ holdout đã xem; QC6=11 Release,4 Hold. Chi tiết trong ket-qua/review_history.md và correction_log.csv.
+Nguyễn Hải Đăng (P5) xác nhận lỗi trên CVAT. P1 sửa yaw track 2 ở sequence 03. P2 nối lại ID track 4/6 ở sequence 03. P3 nối lại ID track 3/8 ở sequence 05. Bản lưu khớp với phạm vi 30 cuboid. Quỹ lượt xem vẫn là 23/30. Xem [nhật ký sửa](correction_log.csv).

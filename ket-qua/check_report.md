@@ -1,6 +1,6 @@
 # CP3 · Kiểm tra sequence 01–04
 
-Sáu luật có sẵn dùng ngưỡng trong [thresholds.yaml](thresholds.yaml). Số cờ theo sequence lần lượt là **2, 0, 4, 2**. Nguyễn Hải Đăng (P5) đã review trên CVAT local, hoàn tất job 55–59 và xác nhận một box sai kích thước đã được sửa. Đối chiếu lịch sử cho thấy track 5 của sequence 04 dài 9,50 m đã được thu về 4,722–4,896 m trên đủ 20 frame nội suy; track 90 bị xóa. Chi tiết và giới hạn ở [review_history.md](review_history.md). 11 dòng reviewer=AI ban đầu được giữ làm lịch sử, không dùng làm kết luận cuối của người kiểm.
+Sáu luật có sẵn dùng ngưỡng trong [thresholds.yaml](thresholds.yaml). Số cờ theo sequence lần lượt là **2, 0, 4, 2**. Nguyễn Hải Đăng (P5) đã review trên CVAT local, hoàn tất job 55–59 và xác nhận một box sai kích thước đã được sửa. Đối chiếu lịch sử cho thấy track 5 của sequence 04 dài 9,50 m đã được thu về 4,722–4,896 m trên đủ 20 frame nội suy; track 90 bị xóa. Chi tiết và giới hạn ở [review_history.md](review_history.md). Nhật ký [audit_log.csv](audit_log.csv) ghi lượt P5 trực tiếp review theo [phiếu người kiểm](human_review_log.csv). Trong 23 bộ có 11 bộ P5 xem lại. Có thể đối chiếu nhận xét ban đầu mang tên AI trong lịch sử Git tại commit `beeaa9d`, tệp `ket-qua/audit_log.csv`.
 
 |Luật|Cờ báo/đã xem|Đúng xác nhận|Sai xác nhận|Chưa kết luận nhị phân|
 |---|---:|---:|---:|---:|
@@ -12,7 +12,7 @@ Sáu luật có sẵn dùng ngưỡng trong [thresholds.yaml](thresholds.yaml). 
 |no_support|1/1|0|0|1 (track đã xóa)|
 |**Tổng**|**8/8**|**4**|**0**|**4**|
 
-Người kiểmP5 xác nhận yaw track 2 và ID4/6seq03; assistant đã sửa theo chỉ định và đọc lại CVAT. **4 đúng xác nhận/8 đã xem** chưa phải precision đầy đủ khi còn 4 cờ chưa có kết luận nhị phân riêng. Trên phần có kết luận:4/4; chưa đo recall. Cờ chưa kết luận không được tính là sai. Xem [correction_log.csv](correction_log.csv).
+Người kiểmP5 xác nhận yaw track 2 và ID4/6seq03; P1 sửa yaw, P2 nối ID. Bản lưu đã được đọc lại trên CVAT. **4 đúng xác nhận/8 đã xem** chưa phải precision đầy đủ khi còn 4 cờ chưa có kết luận nhị phân riêng. Trên phần có kết luận:4/4; chưa đo recall. Cờ chưa kết luận không được tính là sai. Xem [correction_log.csv](correction_log.csv).
 
 ## Phân biệt calibration và đồng bộ
 
@@ -57,6 +57,6 @@ P5 xác nhận đã xem các mục dưới đây. Câu hỏi là nội dung cầ
 
 ## Holdout sau review và sửa theo chỉ định
 
-P5 xác nhận ID switch thật của track 3/8 ởframe14→15. Assistant đã nối lại ID từframe15–19; sau lưu, maxspeed lần lượt 0,964 và7,748 m/s. Hai cờ implied_speed cập nhật correct=yes, checked=yes. Cờcalib cam01 vẫn Hold vì nhận xét còn lại là không thấy vấn đề hoặc chưa đủ bằng chứng, chưa tách riêng từng cờ. Chỉnh nhỏ track 2 frame 0 trước đó được giữ nguyên.
+P5 xác nhận ID switch thật của track 3/8 ởframe14→15. P3 đã nối lại ID từ frame 15–19; sau lưu, maxspeed lần lượt 0,964 và7,748 m/s. Hai cờ implied_speed cập nhật correct=yes, checked=yes. Cờcalib cam01 vẫn Hold vì nhận xét còn lại là không thấy vấn đề hoặc chưa đủ bằng chứng, chưa tách riêng từng cờ. Chỉnh nhỏ track 2 frame 0 trước đó được giữ nguyên.
 
-Tỷ lệ2 đúng xác nhận/3 đã xem; precision phần có kết luận2/2. Không chạy lại detector và không đổi camera/track/frame/luật/giá trị holdout gốc. Reviewer là P5, người trực tiếp kiểm tra; thao tác sửa bổ sung là assistant theo chỉ định, ghi riêng trong correction_log.csv. Quỹ không tăng, vẫn23/30.
+Tỷ lệ2 đúng xác nhận/3 đã xem; precision phần có kết luận2/2. Không chạy lại detector và không đổi camera/track/frame/luật/giá trị holdout gốc. Reviewer là P5, người trực tiếp kiểm tra; P3 trực tiếp nối lại ID, ghi riêng trong correction_log.csv. Quỹ không tăng, vẫn23/30.

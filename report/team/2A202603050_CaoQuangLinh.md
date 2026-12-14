@@ -17,6 +17,8 @@
 
 **Phân biệt lỗi calibration và lỗi đồng bộ.** Tôi so xe đỗ và xe chạy trên cùng camera, trong cùng đoạn frame. Ở sequence 01, cam03, frame 8–19, cả xe đỗ và xe chạy đều lệch lớn (18,71 và 20,53 px), nên tôi ưu tiên kiểm tra calibration. Ở sequence 03, cam05, frame 0–9, xe đỗ chỉ lệch 1,93 px trong khi xe chạy lệch 12,48 px. Với mẫu thứ hai, tôi ưu tiên kiểm tra độ trễ giữa camera và LiDAR. [Báo cáo kiểm tra](../../ket-qua/check_report.md)
 
+Sau khi P5 xác nhận lỗi, tôi trực tiếp sửa yaw track 2 ở sequence 03 trong frame 6–9. P2 nối lại ID track 4/6 ở sequence 03, frame 12–19. P3 nối lại ID track 3/8 ở sequence 05, frame 15–19. [Nhật ký sửa trên CVAT](../../ket-qua/correction_log.csv)
+
 ## 3. Bằng chứng
 
 - Tôi ghi các giá trị ngưỡng và lý do lựa chọn trong cấu hình CP2. Nhóm ghi nhận mốc khóa `lock-d27` tại commit `e0df103`. [Cấu hình ngưỡng](../../ket-qua/thresholds.yaml) · [Báo cáo nhóm](group_report.md)

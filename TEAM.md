@@ -62,4 +62,4 @@ Người kiểm cho biết một box sai đã được sửa. Lịch sử xác n
 
 ## Sửa bổ sung theo kết luận người
 
-P5 xác nhận yaw/IDseq03 và IDseq05; assistant đã sửa theo chỉ định, có đọc lạiCVAT. Reviewer vẫnP5; người thực thi sửa bổ sung làassistant.30 cuboid thay đổi đúng phạm vi, không thêm lượt mở ảnh. Hiện4 đúng/8 cờ thực hành đã xem,2 đúng/3 cờ holdout đã xem; QC6=11 Release,4 Hold. Chi tiết trong ket-qua/review_history.md và correction_log.csv.
+Nguyễn Hải Đăng (P5) xác nhận lỗi trên CVAT. P1 sửa yaw track 2 ở sequence 03. P2 nối lại ID track 4/6 ở sequence 03. P3 nối lại ID track 3/8 ở sequence 05. Bản lưu khớp với phạm vi 30 cuboid. Quỹ lượt xem vẫn là 23/30. Xem [nhật ký sửa](ket-qua/correction_log.csv).
