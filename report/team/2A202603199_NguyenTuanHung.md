@@ -1,4 +1,4 @@
-# Báo cáo cá nhân — NguyenTuanHung-2A202603199
+# Báo cáo cá nhân — Nguyễn Tuấn Hưng (2A202603199)
 
 ## 1. Thông tin thành viên
 
@@ -10,13 +10,13 @@
 ## 2. Phần việc phụ trách và đóng góp cụ thể
 
 - Ngưỡng đã đề xuất và con số làm căn cứ: đối chiếu các giới hạn vật lý của lớp `Car` trong [thresholds.yaml](../../ket-qua/thresholds.yaml) (`car_size_range: l [3.0, 6.0], w [1.4, 2.3], h [1.2, 2.2]`) và `v_max_car_ms: 50` (tất cả `40/41` track hợp lệ có `l_mean` trong `4,21–4,90 m`, chỉ `sequence_04` track `5` đạt `9,50 m`; `765/767` bước tốc độ `≤ 14,07 m/s`).
-- Một cờ đã xem trên CVAT (seq / frame / track / camera, đúng hay sai, vì sao): toàn bộ `11` lượt mở ảnh trong [audit_log.csv](../../ket-qua/audit_log.csv) được ghi dưới `reviewer=AI`; ở vai trò QC, tôi rà soát cặp cờ của `sequence_04` (`track 5` `size_plausible = 9,50 m` vs phân vị điểm `4,77 m` ở `cam01` frame `0`, và `track 90` `no_support` `0` điểm suốt frame `4–11` ở `cam01` frame `4`, cả hai đều đúng) để phân tách đúng mã gốc `LBL` và `MDL`/`LBL`.
-- Một lần đổi ý khi thấy số liệu mới: ở `sequence_05`, ban đầu có thể gộp cả sequence vào `Hold` cho nhanh, nhưng khi đối chiếu từng camera thấy `cam03` (`2,29/2,62 px`, `max_gap=1,64 px`) và `cam05` (`2,18/2,09 px`, `max_gap=1,87 px`) hoàn toàn sạch lỗi cảm biến, tôi tách quyết định xuống đúng đơn vị nhỏ nhất: chỉ giữ `Hold` cho `cam01` từ frame `12–19` (`calib_step 0,75°`) và track `3 & 8` ở frame `14–15` (nghi đổi ID `95/91 m/s`), còn `cam03` giữ `Release` (có ghi chú chưa mở CVAT).
+- Một cờ được rà soát trong QC: `sequence_04`, track `5`, `size_plausible`, chiều dài hộp ban đầu `9,50 m`. Sau sửa, chiều dài còn `4,722–4,896 m` trên 20 frame nội suy, nằm trong giới hạn `[3; 6] m`; track `90` đã được xóa khỏi bản lưu. Phần nhãn đã xử lý được **Release**.
+- Một lần đổi ý khi thấy số liệu mới: sau khi yaw track `2` và ID track `4/6` của `sequence_03`, ID track `3/8` của `sequence_05` được xác nhận và sửa, hai mục QC6 tương ứng được chuyển từ **Hold** sang **Release**. Các cảnh báo chưa đủ bằng chứng vẫn Hold theo phạm vi camera/track, không giữ cả sequence.
 - Dấu hiệu tin nhất để phân biệt calibration và đồng bộ: kiểm tra song song độ lệch trung vị nhóm xe đỗ và xe chạy theo từng camera: đồng bộ tạo khoảng cách lớn giữa hai nhóm (`moving - static = 9,7 px` ở `sequence_03 · cam05`), còn calibration làm cả hai nhóm lệch cùng biên độ (`18,71` vs `20,53 px` ở `sequence_01 · cam03` và `12,43–16,19` vs `10,41–13,05 px` ở `sequence_05 · cam01`).
 
 ## 3. Bằng chứng
 
-- Các dòng đã ghi / phụ trách trong `ket-qua/`: lập trọn vẹn `15` dòng (`5 sequence × 3 camera`) trong [qc6.csv](../../ket-qua/qc6.csv) và bảng quyết định [decision.md](../../ket-qua/decision.md) gắn số đo cụ thể và điều kiện mở lại cho mọi mục `Rework`/`Hold`.
+- Các dòng đã ghi / phụ trách trong `ket-qua/`: 15 dòng camera × sequence trong [qc6.csv](../../ket-qua/qc6.csv) và các điều kiện trong [decision.md](../../ket-qua/decision.md). Kết quả cuối là **11 Release có điều kiện, 4 Hold**: `seq01/cam01` (track 3), `seq01/cam03`, `seq03/cam05`, `seq05/cam01`. Mọi Hold có điều kiện kiểm thêm; phần đã sửa được đối chiếu với dữ liệu lưu trên CVAT.
 
 ## 4. Exit ticket (3 câu)
 

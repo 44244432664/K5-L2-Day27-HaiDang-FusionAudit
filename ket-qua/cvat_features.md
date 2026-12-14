@@ -20,7 +20,7 @@ Chỉ ghi số tổng hợp. Không dán ảnh, ảnh chụp màn hình hay nhã
 | Họ lỗi | calibration / đồng bộ / ghost / thao tác CVAT |
 | Người gán nhãn đang khổ ở đâu | Phải lướt qua `60` cặp `(frame, camera)` mỗi sequence và tự chạy script rời mới biết camera nào hỏng, hỏng từ frame nào, lệch bao nhiêu độ hay bao nhiêu mili-giây |
 | Hành vi mong muốn trong CVAT | Khi mở job 3D, CVAT hiển thị ngay lưới đèn tín hiệu `camera × frame` (xanh/vàng/đỏ), tự phân biệt calibration với đồng bộ bằng xe đỗ/xe chạy, ước lượng sẵn góc xoay hoặc độ trễ cần bù và chấm điểm IoU 2D–3D để điều hướng thẳng tới các frame chuyển tiếp cần mở |
-| CVAT hiện có | Từ v2.84.0 (`v2.85.0` đang chạy) đã chiếu cuboid 3D lên ảnh ngữ cảnh `cam01`, `cam03`, `cam05` |
+| CVAT hiện có | Từ v2.84.0 (máy chuẩn bị trước ghi 2.85.0; máyP5 review hiện chạy2.84.0) đã chiếu cuboid 3D lên ảnh ngữ cảnh `cam01`, `cam03`, `cam05` |
 | Còn thiếu | Chưa có lưới chẩn đoán theo calibration/đồng bộ, chưa có góc xoay/độ trễ ước lượng và chưa có đồng thuận đa camera ([cvat#11396](https://github.com/cvat-ai/cvat/issues/11396), [cvat#5227](https://github.com/cvat-ai/cvat/issues/5227)) |
 | Tier | ⭐⭐ + ⭐⭐⭐ + 🃏 (ghép 4 ý tưởng: Đèn tín hiệu + Bác sĩ xe đỗ/chạy + Tự hiệu chỉnh góc/trễ + Đồng thuận 2D–3D & Định tuyến lượt mở ảnh) |
 
@@ -64,16 +64,19 @@ python ket-qua/tinh-nang/cvat_audit_copilot.py --data data --thresholds ket-qua/
 - [audit_workbench.html](tinh-nang/audit_workbench.html): mở bằng trình duyệt (Chrome/Edge), xem trực tiếp lưới đèn tín hiệu `3 camera × 20 frame` cho từng sequence `01..04`, chẩn đoán `Calibration` vs `Đồng bộ` kèm góc xoay / độ trễ ước lượng, danh sách gợi ý sửa cho từng track lỗi, và hàng đợi cặp ảnh tối thiểu cần mở (không hiển thị ảnh camera).
 - [copilot_summary.csv](tinh-nang/copilot_summary.csv): bảng số liệu tổng hợp trước/sau theo từng sequence.
 
-**Số đo trước / sau (chạy trên `data/sequence_01..04`):**
+**Số đo và cách diễn giải sau review người:**
 
-| Sequence | Trước (cách cũ của nhóm) | Sau (có tính năng `cvat_audit_copilot.py`) | Ghi chú |
-| --- | --- | --- | --- |
-| 01 | `60` cặp `(frame, cam)` trong job (`4` lượt mở CVAT cho `2` cờ; tự tính góc bằng script ngoài) | Đèn tín hiệu khoanh `12/60` ô đỏ (`cam03` f8–19); hàng đợi còn **`4/60`** cặp ảnh; tự ước lượng góc **`-0,90°`** (giảm lệch xe đỗ/chạy `18,71/20,53 → 2,24/2,09 px`); gợi ý sửa `track 3` về `4,35 m` | Giảm `80%` số ô cần chú ý (`12/60`); bắt `2/2` cờ |
-| 02 | `60` cặp `(frame, cam)` phải kiểm tra để yên tâm khi có `0` cờ | **`0/60`** ô đỏ/cam (60/60 ô xanh); **`0/60`** lượt mở ảnh bắt buộc | Giảm `100%` số frame phải lướt trong CVAT |
-| 03 | `60` cặp `(frame, cam)` trong job (`5` lượt mở CVAT cho `4` cờ; chưa có độ trễ ms) | Đèn tín hiệu khoanh `10/60` ô cam (`cam05` f0–9); hàng đợi còn **`5/60`** cặp ảnh; tự ước lượng độ trễ **`+210 ms`** (giảm lệch xe chạy `12,48 → 2,07 px`); gợi ý sửa `track 2` về `-180°` và cảnh báo gia tốc `track 4/6` (`838–850 m/s²`) | Bắt `4/4` cờ; định lượng ngay độ trễ đồng bộ |
-| 04 | `60` cặp `(frame, cam)` trong job (`2` lượt mở CVAT cho `2` cờ) | **`0/60`** ô camera lỗi; đồng thuận `2D–3D IoU` bắt ngay `track 90` (`IoU = 0,038`, `0` điểm LiDAR); gợi ý thu gọn `track 5` về `~4,77 m` (`378` điểm); hàng đợi **`2/60`** cặp ảnh | Bắt `2/2` cờ cả từ phía LiDAR lẫn ảnh 2D |
+| Chỉ số | Trước | Sau/đầu ra công cụ | Giới hạn |
+|---|---|---|---|
+| Hàng đợi8 cờ thực hành | Cách cũ đã dùng11 lượt | Công cụ cũng đề xuất11 cặp | Chưa chứng minh giảm lượt; không so240ảnh toàn bộ với11 lượt thực tế để tuyên bố tiết kiệm |
+| Camera–frame nghi ngờ |240ô của toàn bộ gói |22/240ô được khoanh: seq 01=12/60, seq 03=10/60 | Khoanh vùng theo số đo, không phải 22 lỗi thật được người xác nhận |
+| Ước lượngseq01cam03 |Xe đỗ/chạy18,71/20,53 px |Quét yaw gợi ý−0,90°, residual mô phỏng2,24/2,09 px | Chưa áp dụng hoặc nghiệm thu hiệu chuẩn |
+| Ước lượngseq03cam05 |Xe chạy12,48 px |Gợi ý+210ms, residual mô phỏng2,07 px | Chưa có kết luận người riêng về đồng bộ |
+| Sửa nhãn thực tế |Track 5seq04 dài 9,50 m |P5 sửa còn 4,722–4,896 m trên 20 frame; CVchiều dài 0,00862 | Before/after sửa nhãn; chưa đo tác động riêng của công cụ lên thời gian thao tác |
 
-Tổng cộng trên cả 4 sequence (`240` cặp frame–camera): khoanh vùng còn **`22/240` ô nghi ngờ (`9,2%`)** và rút hàng đợi mở ảnh tối thiểu còn **`11/240` cặp (`4,6%`)**, đồng thời định lượng ngay `-0,90°` (`seq 01 cam03`) và `+210 ms` (`seq 03 cam05`).
+P5 đã review23 bộ và hoàn tất5job. Kết luận bổ sung xác nhận4 cờ thực hành đúng (kích thước, yaw và2ID),2 cờID holdout đúng; đã sửa trên CVAT. Track 90 bị xóa ghi riêng. Không dùng kết quảAI8/8 làm precision người; trên 8 cờ thực hành còn 4 cờ chưa có kết luận nhị phân riêng.
+
+**Demo tối đa2 phút, slide 6:** 0–20s nêu track 5seq04 dài 9,50 m; 20–70s mở audit_workbench.html, chỉ lưới camera/hàng đợi; 70–100s chỉ gợi ý chiều dài và before/after review; 100–120s nêu11→11 lượt, chưa chứng minh tiết kiệm và chưa nghiệm thu góc/trễ. Có3 thẻ và một công cụ trên seq 01–04; không chạy trên holdout.
 
 **Giới hạn đã biết:**
 - Hàm ước lượng calibration mới quét góc xoay quanh trục đứng (`yaw`) của camera bằng `rotate_camera()`, chưa tối ưu đồng thời `pitch`/`roll` hoặc sai số tịnh tiến `x, y, z`.
@@ -84,3 +87,9 @@ Tổng cộng trên cả 4 sequence (`240` cặp frame–camera): khoanh vùng c
 **Dùng AI?** Có: dùng trợ lý AI viết mã Python/HTML tổng hợp trên số liệu và mã nguồn `scripts/`, không đưa ảnh vào; nhóm kiểm lại bằng cách chạy trực tiếp script trên `data/sequence_01..04` và đối chiếu kết quả (`-0,90°`, `+210 ms`, `IoU = 0,038`, `12/60`, `10/60`) với `flags_01..04.csv` và `check_report.md`.
 
 **Tốn lượt mở ảnh?** Không (`0` lượt; giao diện HTML chỉ hiển thị lưới số liệu và biểu đồ SVG, không chứa ảnh camera).
+
+Nguồn kết quả người: [review_history.md](review_history.md), [review_changes.csv](review_changes.csv). Phần AI trong công cụ chỉ xử lý số liệu/mã. Lịch sử ảnhAI ởCP3 được giữ và công khai riêng, không trình bày như xác minh người.
+
+## Sửa bổ sung theo kết luận người
+
+P5 xác nhận yaw/IDseq03 và IDseq05; assistant đã sửa theo chỉ định, có đọc lạiCVAT. Reviewer vẫnP5; người thực thi sửa bổ sung làassistant.30 cuboid thay đổi đúng phạm vi, không thêm lượt mở ảnh. Hiện4 đúng/8 cờ thực hành đã xem,2 đúng/3 cờ holdout đã xem; QC6=11 Release,4 Hold. Chi tiết trong ket-qua/review_history.md và correction_log.csv.

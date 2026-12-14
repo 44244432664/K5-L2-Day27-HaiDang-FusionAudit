@@ -1,4 +1,4 @@
-# Báo cáo cá nhân — DangQuocThai-2A202603166
+# Báo cáo cá nhân — Đặng Quốc Thái (2A202603166)
 
 ## 1. Thông tin thành viên
 
@@ -10,13 +10,13 @@
 ## 2. Phần việc phụ trách và đóng góp cụ thể
 
 - Ngưỡng đã đề xuất và con số làm căn cứ: dựa trên phân bố `audit` ở CP2–CP3, thống nhất giữ ngưỡng `no_support_frames: 3` và `min_points: 10` (chỉ có 1 chuỗi `8` frame ở `sequence_04` track `90` có `0` điểm LiDAR sau lọc mặt đường) để tránh tốn quỹ mở ảnh cho các trường hợp che khuất thoáng qua 1–2 frame.
-- Một cờ đã xem trên CVAT (seq / frame / track / camera, đúng hay sai, vì sao): toàn bộ `11` lượt mở ảnh trong [audit_log.csv](../../ket-qua/audit_log.csv) được `AI` thực hiện và ghi đúng nguồn gốc `reviewer=AI`; khi soát nhật ký, tôi kiểm tra cặp lượt ở `sequence_03`, `cam01`, frame `11` và `12` (`track 4` và `track 6`, `implied_speed = 84 m/s`, đúng) vì dùng chung 2 lượt để xác minh cả hai cờ đổi ID (`X` đảo từ `23,03 / 31,54 m` thành `31,48 / 23,09 m`).
-- Một lần đổi ý khi thấy số liệu mới: khi `sequence_05` phát sinh thêm `3` cờ (`calib_step` ở `cam01` và 2 cờ `implied_speed` track `3`, `8`), thay vì mở ảnh vội ở mọi camera (`cam01`, `cam03`, `cam05`), tôi giữ nguyên nhật ký ở mức `11/30` lượt đã dùng (`4, 0, 5, 2, 0`), để dành đúng `4/19` lượt còn lại cho đúng cặp frame chuyển tiếp (`cam01` f11–12 và `cam05` f14–15) nếu nhóm mở CVAT kiểm chứng trực tiếp.
+- Một cờ được đối chiếu khi rà nhật ký: `sequence_03`, `cam01`, track `4/6`, frame `11–12`, `implied_speed ≈ 84 m/s`. Nguyễn Hải Đăng đã kiểm tra và xác nhận ID switch. Sau khi nối lại ID từ frame `12–19`, tốc độ lớn nhất còn `0,990/1,135 m/s`. Hai cờ dùng chung cặp frame đối chiếu, không tính trùng lượt mở ảnh.
+- Một lần đổi ý khi thấy số liệu mới: khi có thêm holdout và các lượt kiểm mẫu, tôi cập nhật nhật ký theo từng bộ sequence/frame/camera thay vì cộng lại các ảnh đã xem. Tổng cuối là **23/30 lượt**, phân bổ theo sequence `01–05` là **5, 3, 6, 4, 5**, còn **7 lượt**.
 - Dấu hiệu tin nhất để phân biệt calibration và đồng bộ: tách trung vị độ lệch theo trạng thái chuyển động (`moving_speed_ms > 1,0 m/s`): nếu xe đỗ giữ lệch nhỏ (`~2 px`) còn xe chạy lệch cao (`12,48 px` ở `sequence_03 · cam05`) là lỗi đồng bộ; nếu cả xe đỗ lẫn xe chạy cùng vượt ngưỡng `8,73 px` (`0,5°`) từ một frame rồi kéo dài (`sequence_01 · cam03`, `sequence_05 · cam01`) là lỗi calibration.
 
 ## 3. Bằng chứng
 
-- Các dòng đã ghi / phụ trách trong `ket-qua/`: kiểm soát toàn bộ `11` dòng trong [audit_log.csv](../../ket-qua/audit_log.csv) (đủ `track_id`, `reason`, `finding`; phân bổ `4, 0, 5, 2` lượt cho `seq 01–04`, tối đa `2` lượt/track, còn dư `19/30` lượt) và đối chiếu khớp với cột `checked`/`correct` trên `flags_01..04.csv` (`8/8` precision).
+- Các dòng đã ghi / phụ trách trong `ket-qua/`: [audit_log.csv](../../ket-qua/audit_log.csv) có **23 bộ ảnh duy nhất**, giữ 11 lượt ban đầu và bổ sung 12 lượt mới; các lượt xem lại không cộng thêm. Không sequence nào vượt 10 lượt, mỗi track chính tối đa 3 lượt. Đối chiếu nhật ký với [human_review_results.csv](../../ket-qua/human_review_results.csv) và kết quả cờ cuối cùng.
 
 ## 4. Exit ticket (3 câu)
 

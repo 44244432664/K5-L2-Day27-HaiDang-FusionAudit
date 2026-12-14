@@ -1,0 +1,24 @@
+case_id,seq,frame,track_id,cam,reviewer,reason,finding,already_in_old_audit
+R01,sequence_01,7,2,cam03,P5,R01: Calibration: trước / sau frame 8,P5 xac nhan da review muc nay; chua co mo ta quan sat rieng cho tung frame/camera. Khong tu suy ra co dung hoac sai.,yes
+R01,sequence_01,8,2,cam03,P5,R01: Calibration: trước / sau frame 8,P5 xac nhan da review muc nay; chua co mo ta quan sat rieng cho tung frame/camera. Khong tu suy ra co dung hoac sai.,yes
+R02,sequence_01,9,3,cam01,P5,R02: Kích thước: trước / sau frame 10,P5 xac nhan da review muc nay; chua co mo ta quan sat rieng cho tung frame/camera. Khong tu suy ra co dung hoac sai.,yes
+R02,sequence_01,10,3,cam01,P5,R02: Kích thước: trước / sau frame 10,P5 xac nhan da review muc nay; chua co mo ta quan sat rieng cho tung frame/camera. Khong tu suy ra co dung hoac sai.,yes
+R03,sequence_03,0,7,cam05,P5,R03: Đồng bộ: xe chạy so với xe đỗ,P5 xac nhan da review muc nay; chua co mo ta quan sat rieng cho tung frame/camera. Khong tu suy ra co dung hoac sai.,yes
+R04,sequence_03,5,2,cam01,P5,R04: Hướng xe: trước / sau bước nhảy yaw,P5 truc tiep review va xac nhan loi; assistant sua theo chi dinh. R04: yaw2 theo10; R05: noi ID4/6 tu f12; R09: noi ID3/8 tu f15. Doc lai CVAT da khop; khong phat sinh luot mo anh moi.,yes
+R04,sequence_03,6,2,cam01,P5,R04: Hướng xe: trước / sau bước nhảy yaw,P5 truc tiep review va xac nhan loi; assistant sua theo chi dinh. R04: yaw2 theo10; R05: noi ID4/6 tu f12; R09: noi ID3/8 tu f15. Doc lai CVAT da khop; khong phat sinh luot mo anh moi.,yes
+R05,sequence_03,11,4,cam01,P5,R05: ID: theo dõi riêng hai xe,P5 truc tiep review va xac nhan loi; assistant sua theo chi dinh. R04: yaw2 theo10; R05: noi ID4/6 tu f12; R09: noi ID3/8 tu f15. Doc lai CVAT da khop; khong phat sinh luot mo anh moi.,yes
+R05,sequence_03,12,4,cam01,P5,R05: ID: theo dõi riêng hai xe,P5 truc tiep review va xac nhan loi; assistant sua theo chi dinh. R04: yaw2 theo10; R05: noi ID4/6 tu f12; R09: noi ID3/8 tu f15. Doc lai CVAT da khop; khong phat sinh luot mo anh moi.,yes
+R06,sequence_04,0,5,cam01,P5,R06: Chiều dài hộp so với vật thể,Da review theo xac nhan cua P5; track 5 da sua chieu dai tren CVAT.,yes
+R07,sequence_04,4,90,cam01,P5,R07: Box thiếu điểm: vật thể hay vùng trống?,Da review theo xac nhan cua P5; track 90 da bi xoa trong ban luu CVAT.,yes
+R08,sequence_05,11,1,cam01,P5,R08: Holdout: bước nhảy camera,P5 xac nhan da review muc nay; chua co mo ta quan sat rieng cho tung frame/camera. Khong tu suy ra co dung hoac sai.,no
+R08,sequence_05,12,1,cam01,P5,R08: Holdout: bước nhảy camera,P5 xac nhan da review muc nay; chua co mo ta quan sat rieng cho tung frame/camera. Khong tu suy ra co dung hoac sai.,no
+R09,sequence_05,14,3,cam05,P5,R09: Holdout: nghi đổi ID,P5 truc tiep review va xac nhan loi; assistant sua theo chi dinh. R04: yaw2 theo10; R05: noi ID4/6 tu f12; R09: noi ID3/8 tu f15. Doc lai CVAT da khop; khong phat sinh luot mo anh moi.,no
+R09,sequence_05,15,3,cam05,P5,R09: Holdout: nghi đổi ID,P5 truc tiep review va xac nhan loi; assistant sua theo chi dinh. R04: yaw2 theo10; R05: noi ID4/6 tu f12; R09: noi ID3/8 tu f15. Doc lai CVAT da khop; khong phat sinh luot mo anh moi.,no
+R10a,sequence_02,0,1,cam01,P5,R10a: Kiểm mẫu seq02 / cam01,P5 xac nhan da review muc nay; chua co mo ta quan sat rieng cho tung frame/camera. Khong tu suy ra co dung hoac sai.,no
+R10b,sequence_02,0,2,cam03,P5,R10b: Kiểm mẫu seq02 / cam03,P5 xac nhan da review muc nay; chua co mo ta quan sat rieng cho tung frame/camera. Khong tu suy ra co dung hoac sai.,no
+R10c,sequence_02,0,3,cam05,P5,R10c: Kiểm mẫu seq02 / cam05,P5 xac nhan da review muc nay; chua co mo ta quan sat rieng cho tung frame/camera. Khong tu suy ra co dung hoac sai.,no
+R11,sequence_05,12,1,cam03,P5,R11: Kiểm mẫu camera chưa có cờ ở holdout,P5 xac nhan da review muc nay; chua co mo ta quan sat rieng cho tung frame/camera. Khong tu suy ra co dung hoac sai.,no
+R12,sequence_01,0,1,cam05,P5,R12: Kiểm mẫu seq01 / cam05,P5 xac nhan da review muc nay; chua co mo ta quan sat rieng cho tung frame/camera. Khong tu suy ra co dung hoac sai.,no
+R13,sequence_03,0,1,cam03,P5,R13: Kiểm mẫu seq03 / cam03,P5 xac nhan da review muc nay; chua co mo ta quan sat rieng cho tung frame/camera. Khong tu suy ra co dung hoac sai.,no
+R14,sequence_04,0,1,cam03,P5,R14: Kiểm mẫu seq04 / cam03,P5 xac nhan da review muc nay; chua co mo ta quan sat rieng cho tung frame/camera. Khong tu suy ra co dung hoac sai.,no
+R15,sequence_04,0,2,cam05,P5,R15: Kiểm mẫu seq04 / cam05,P5 xac nhan da review muc nay; chua co mo ta quan sat rieng cho tung frame/camera. Khong tu suy ra co dung hoac sai.,no

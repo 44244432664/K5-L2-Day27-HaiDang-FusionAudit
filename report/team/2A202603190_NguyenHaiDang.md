@@ -1,22 +1,22 @@
-# Báo cáo cá nhân — NguyenHaiDang-2A202603190
+# Báo cáo cá nhân — Nguyễn Hải Đăng (2A202603190)
 
 ## 1. Thông tin thành viên
 
 - Họ tên: Nguyễn Hải Đăng
 - MSSV: 2A202603190
 - Email: chưa bổ sung trong TEAM.md (cập nhật trước khi nộp LMS nếu cần)
-- Bí danh & vai trò trong nhóm: `P5` · Điều phối (giữ giờ, 5 slide `ket-qua/present.pdf`; kiêm reviewer chốt hồ sơ trước khi nộp)
+- Bí danh & vai trò trong nhóm: `P5` · Điều phối, review cuối trên CVAT, tổng hợp báo cáo và bộ trình bày 5 slide chính cùng 1 slide demo.
 
 ## 2. Phần việc phụ trách và đóng góp cụ thể
 
 - Ngưỡng đã đề xuất và con số làm căn cứ: điều phối rà soát tính nhất quán giữa bảng ngưỡng [thresholds.yaml](../../ket-qua/thresholds.yaml) (`calib_deg: 0.5`, `moving_px: 6.0`, `v_max_car_ms: 50`) với dữ liệu phân biệt `calib_step` và `moving_only` trong [check_report.md](../../ket-qua/check_report.md) (`18,71/20,53 px` ở `seq 01 cam03` vs `1,93/12,48 px` ở `seq 03 cam05`).
-- Một cờ đã xem trên CVAT (seq / frame / track / camera, đúng hay sai, vì sao): ở T1, tôi trực tiếp mở **frame 0, `sequence_01`, `cam01`** trong CVAT (`task 97 / job 100`, miễn quỹ lượt) để đối chiếu xe đỗ `track 1` (`276` điểm LiDAR, lệch tâm `0,96 px`, biên hộp bám thân xe đỏ) và xe chạy `track 7` (`282` điểm LiDAR, lệch tâm `0,78 px`, xe che chồng một phần); còn `11` lượt xác minh `8` cờ ở CP3 được ghi nhận trung thực với `reviewer=AI` trong [audit_log.csv](../../ket-qua/audit_log.csv) (precision `8/8`).
-- Một lần đổi ý khi thấy số liệu mới: khi nhận bàn giao có commit cũ khóa sớm trên `main`, nhóm quyết định dời thời điểm khóa sang nhánh `Linh` và kiểm tra lại toàn bộ số liệu từng camera trước khi gắn `lock-d27`; sau đó khi chạy `sequence_05`, dù số liệu gốc chỉ rất rõ `cam01` f12–19 và `track 3/8` f14–15, tôi vẫn thống nhất để `Hold` trong `qc6.csv`/`decision.md` thay vì ghi `Rework` khi chưa mở ảnh CVAT xác nhận.
+- Một cờ tôi đã xem và xử lý trên CVAT: `sequence_04`, track `5`, hộp dài `9,50 m`; tôi đã sửa kích thước. Bản lưu có 4 keyframe `(0, 1, 3, 19)`, nội suy đủ 20 frame với chiều dài `4,722–4,896 m`. Tôi đã review cả 5 sequence và xác nhận **23 lượt** theo phiếu. Tại `sequence_03`, tôi xác nhận yaw track `2` cần khớp track `10` và ID track `4/6` bị switch ở frame `11→12`; tại `sequence_05`, track `3/8` cũng bị ID switch. Các lỗi này đã được chỉnh và lưu lại trên CVAT.
+- Một lần đổi ý khi thấy số liệu mới: tôi không kết luận tất cả cảnh báo đều là lỗi chỉ vì số đo vượt ngưỡng. Sau khi đối chiếu, các lỗi kích thước, yaw và ID đã xác nhận được xử lý; những mục không thấy vấn đề rõ hoặc chưa đủ bằng chứng kết luận được giữ riêng, không gộp thành lỗi của cả sequence.
 - Dấu hiệu tin nhất để phân biệt calibration và đồng bộ: quan sát sự đồng pha hay phân tách giữa **xe đỗ** và **xe chạy**: calibration làm cả xe đỗ và xe chạy cùng lệch (`seq 01 cam03` và `seq 05 cam01`), trong khi đồng bộ giữ xe đỗ gần khớp (`~1,9 px`) và chỉ kéo lệch xe chạy (`~12,5 px` ở `seq 03 cam05`).
 
 ## 3. Bằng chứng
 
-- Các dòng đã ghi / phụ trách trong `ket-qua/`: ghi nhận T1 trong [TEAM.md](../../TEAM.md), rà soát toàn bộ [check_report.md](../../ket-qua/check_report.md), biên soạn [group_report.md](group_report.md) và xuất bộ 5 slide [present.pdf](../../ket-qua/present.pdf) không chứa ảnh dữ liệu.
+- Các dòng đã ghi / phụ trách trong `ket-qua/`: phần review trong [human_review_log.csv](../../ket-qua/human_review_log.csv), tổng hợp [check_report.md](../../ket-qua/check_report.md), [group_report.md](group_report.md) và bộ trình bày [present.pdf](../../ket-qua/present.pdf). Sau sửa, track `4/6` của sequence 03 có tốc độ lớn nhất `0,990/1,135 m/s`; track `3/8` của sequence 05 là `0,964/7,748 m/s`. Kết quả cuối: **4 đúng xác nhận/8 cờ thực hành đã xem**, **2 đúng xác nhận/3 cờ holdout đã xem**; QC6 có **11 Release, 4 Hold**, quỹ còn **7/30 lượt**.
 
 ## 4. Exit ticket (3 câu)
 

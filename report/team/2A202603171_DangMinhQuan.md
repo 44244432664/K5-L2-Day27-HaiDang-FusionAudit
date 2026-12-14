@@ -1,4 +1,4 @@
-# Báo cáo cá nhân — DangMinhQuan-2A202603171
+# Báo cáo cá nhân — Đặng Minh Quân (2A202603171)
 
 ## 1. Thông tin thành viên
 
@@ -10,13 +10,13 @@
 ## 2. Phần việc phụ trách và đóng góp cụ thể
 
 - Ngưỡng đã đề xuất và con số làm căn cứ: phối hợp kiểm thử tập ngưỡng trong [thresholds.yaml](../../ket-qua/thresholds.yaml) qua `labkit --health` (`41` track ở `sequence_01..04`) và kiểm tra tính ổn định của tham số `v_max_car_ms: 50` (tách `765` bước bình thường `≤ 14,07 m/s` khỏi cụm nhảy ID `> 84 m/s`) và `calib_min_frames: 3` trước khi chốt bản khóa.
-- Một cờ đã xem trên CVAT (seq / frame / track / camera, đúng hay sai, vì sao): trong CP3, `11` lượt xem ảnh trên CVAT được ghi dưới `reviewer=AI` trong [audit_log.csv](../../ket-qua/audit_log.csv); với vai trò chạy kiểm tra, tôi đối chiếu đầu ra của cờ `calib_step` (`sequence_01`, `cam03`, frame `8–19`, `1,10°`, đúng) và cờ holdout `calib_step` (`sequence_05`, `cam01`, frame `12–19`, `0,75°`) từ `flags_01.csv` và `flags_holdout.csv`.
-- Một lần đổi ý khi thấy số liệu mới: khi `sequence_05` cho ra `3` cờ (`calib_step` `cam01` f12–19 và `implied_speed` track `3`, `8` f14–15) với độ lệch `0,75°` và `91–95 m/s`, tôi giữ nguyên kết quả chạy một lần của `flags_holdout.csv` theo đúng quy trình thay vì chạy lại hay tinh chỉnh ngưỡng sau tag `lock-d27`, đồng thời để trống `checked`/`correct` vì chưa mở CVAT cho `sequence_05`.
+- Một cờ được đối chiếu trong đầu ra lệnh: `calib_step`, `sequence_01`, `cam03`, frame `8–19`, `1,10°`; ở holdout là `sequence_05`, `cam01`, frame `12–19`, `0,75°`. Hai cờ camera vẫn **Hold** vì chưa đủ bằng chứng kết luận, dù số đo vượt ngưỡng.
+- Một lần đổi ý khi thấy số liệu mới: khi `sequence_05` có 3 cờ, tôi giữ nguyên bộ ngưỡng và kết quả chạy một lần sau `lock-d27`. Sau kiểm tra, hai cờ ID của track `3/8` được xác nhận đúng và cập nhật `correct=yes`; cờ calibration `cam01` vẫn để trống `correct`. Không chạy lại detector holdout.
 - Dấu hiệu tin nhất để phân biệt calibration và đồng bộ: đối chiếu cùng một frame trên camera đang xét xem xe đỗ có lệch cùng biên độ với xe chạy hay không; calibration lệch đều cả hai (`sequence_05 · cam01` f12: xe đỗ `13,46 px`, xe chạy `11,35 px`), còn đồng bộ giữ xe đỗ gần `~2 px` trong khi xe chạy lệch trên `10 px` (`sequence_03 · cam05`).
 
 ## 3. Bằng chứng
 
-- Các dòng đã ghi / phụ trách trong `ket-qua/`: xuất và giữ chuẩn tên 4 bảng `track_health_01..04.csv`, 4 tệp `flags_01..04.csv` (`2, 0, 4, 2` cờ), chạy đúng 1 lần `flags_holdout.csv` (`3` cờ) sau tag `lock-d27`, kiểm tra qua các mốc `python -m labkit --checkpoint team/thresholds/flags/holdout/submit`.
+- Các dòng đã ghi / phụ trách trong `ket-qua/`: 4 bảng `track_health_01..04.csv`, 4 tệp `flags_01..04.csv` với `2, 0, 4, 2` cờ và [flags_holdout.csv](../../ket-qua/flags_holdout.csv) với 3 cờ gốc. Kết quả sau review: **4 đúng xác nhận/8 đã xem** ở thực hành, **2 đúng xác nhận/3 đã xem** ở holdout; các cờ chưa kết luận không tính là sai. Checkpoint `submit` đạt; ngưỡng và giá trị cờ gốc giữ nguyên.
 
 ## 4. Exit ticket (3 câu)
 

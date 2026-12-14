@@ -10,3 +10,15 @@ sequence_03,11,4,cam01,AI,Định vị cả track 4 và 6 trước bước nhả
 sequence_03,12,4,cam01,AI,Kiểm tra cả hai ID sau một frame,"Hộp 6 giờ ở xe xanh lá, hộp 4 chuyển sang vùng bị che. Tọa độ X đảo thành 31,48 và 23,09 m cho ID 4 và 6."
 sequence_04,0,5,cam01,AI,Kiểm kích thước của track 5 bằng ảnh và điểm,"Thân xe bị che một phần. Hộp dài 9,50 m; khoảng phân vị 2–98 của điểm theo trục dọc chỉ rộng 4,77 m, hỗ trợ cờ quá dài."
 sequence_04,4,90,cam01,AI,Tìm vật thể tại hộp thiếu điểm,Phần giữa hình chiếu nằm trên nền đường giữa hai xe; không có thân xe khớp với hộp. Sau lọc có 0 điểm suốt frame 4–11.
+sequence_05,11,1,cam01,P5,R08: Holdout: bước nhảy camera,P5 xac nhan da review muc nay; chua co mo ta quan sat rieng cho tung frame/camera. Khong tu suy ra co dung hoac sai.
+sequence_05,12,1,cam01,P5,R08: Holdout: bước nhảy camera,P5 xac nhan da review muc nay; chua co mo ta quan sat rieng cho tung frame/camera. Khong tu suy ra co dung hoac sai.
+sequence_05,14,3,cam05,P5,R09: Holdout: nghi đổi ID,P5 xac nhan da review muc nay; chua co mo ta quan sat rieng cho tung frame/camera. Khong tu suy ra co dung hoac sai.
+sequence_05,15,3,cam05,P5,R09: Holdout: nghi đổi ID,P5 xac nhan da review muc nay; chua co mo ta quan sat rieng cho tung frame/camera. Khong tu suy ra co dung hoac sai.
+sequence_02,0,1,cam01,P5,R10a: Kiểm mẫu seq02 / cam01,P5 xac nhan da review muc nay; chua co mo ta quan sat rieng cho tung frame/camera. Khong tu suy ra co dung hoac sai.
+sequence_02,0,2,cam03,P5,R10b: Kiểm mẫu seq02 / cam03,P5 xac nhan da review muc nay; chua co mo ta quan sat rieng cho tung frame/camera. Khong tu suy ra co dung hoac sai.
+sequence_02,0,3,cam05,P5,R10c: Kiểm mẫu seq02 / cam05,P5 xac nhan da review muc nay; chua co mo ta quan sat rieng cho tung frame/camera. Khong tu suy ra co dung hoac sai.
+sequence_05,12,1,cam03,P5,R11: Kiểm mẫu camera chưa có cờ ở holdout,P5 xac nhan da review muc nay; chua co mo ta quan sat rieng cho tung frame/camera. Khong tu suy ra co dung hoac sai.
+sequence_01,0,1,cam05,P5,R12: Kiểm mẫu seq01 / cam05,P5 xac nhan da review muc nay; chua co mo ta quan sat rieng cho tung frame/camera. Khong tu suy ra co dung hoac sai.
+sequence_03,0,1,cam03,P5,R13: Kiểm mẫu seq03 / cam03,P5 xac nhan da review muc nay; chua co mo ta quan sat rieng cho tung frame/camera. Khong tu suy ra co dung hoac sai.
+sequence_04,0,1,cam03,P5,R14: Kiểm mẫu seq04 / cam03,P5 xac nhan da review muc nay; chua co mo ta quan sat rieng cho tung frame/camera. Khong tu suy ra co dung hoac sai.
+sequence_04,0,2,cam05,P5,R15: Kiểm mẫu seq04 / cam05,P5 xac nhan da review muc nay; chua co mo ta quan sat rieng cho tung frame/camera. Khong tu suy ra co dung hoac sai.

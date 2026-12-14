@@ -1,0 +1,6 @@
+seq,task_id,job_id,state,stage,completed_at_gmt7,reviewer,cvat_account
+sequence_01,55,55,completed,annotation,2026-12-14T20:33:23.526764+07:00,P5,Luma
+sequence_02,56,56,completed,annotation,2026-12-14T20:35:34.376463+07:00,P5,Luma
+sequence_03,57,57,completed,annotation,2026-12-14T20:35:59.722171+07:00,P5,Luma
+sequence_04,58,58,completed,annotation,2026-12-14T20:42:21.909672+07:00,P5,Luma
+sequence_05,59,59,completed,annotation,2026-12-14T20:43:37.754785+07:00,P5,Luma

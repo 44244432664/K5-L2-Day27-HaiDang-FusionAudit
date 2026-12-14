@@ -20,7 +20,7 @@
 |   4 | Nguyễn Tuấn Hưng | 2A202603199 |  | P4 | Trưởng QC (`qc6.csv`, kiểm mỗi nhận định có một con số) |
 |   5 | Nguyễn Hải Đăng | 2A202603190 |  | P5 | Điều phối (giữ giờ, 5 slide; kiêm reviewer chốt hồ sơ trước khi nộp) |
 
-Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy CVAT; ai mở ảnh của sequence nào thì sang máy đó. Phân công dự kiến: seq01 → P1, seq02 → P2, seq03 → P3, seq04 → P4 (điều chỉnh khi chia máy thực tế). Trưởng nhật ký là người duy nhất ghi `audit_log.csv` để quỹ 30 lượt không bị đếm trùng.
+Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy CVAT; ai mở ảnh của sequence nào thì sang máy đó. Phân công dự kiến: seq 01 → P1, seq 02 → P2, seq 03 → P3, seq 04 → P4 (điều chỉnh khi chia máy thực tế). Trưởng nhật ký là người duy nhất ghi `audit_log.csv` để quỹ 30 lượt không bị đếm trùng.
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
@@ -41,3 +41,13 @@ report/team/MSSV_HoTen.md
 ```
 
 Ví dụ: `report/team/2A20260001_NguyenVanAn.md`.
+
+## Review người cuối cùng · 14/12/2026
+
+Nguyễn Hải Đăng(P5), tài khoảnCVAT local Luma, đã review job 55–59 và xác nhận23 lượt theo phiếu. Máy review chạyCVAT2.84.0; các link task97–100 ởT1 là lịch sử máy chuẩn bị trước. Máy review hiện tại: seq 01→[job 55](http://localhost:8080/tasks/55/jobs/55), 02→[job 56](http://localhost:8080/tasks/56/jobs/56), 03→[job 57](http://localhost:8080/tasks/57/jobs/57), 04→[job 58](http://localhost:8080/tasks/58/jobs/58), 05→[job 59](http://localhost:8080/tasks/59/jobs/59). Cả5job Completed.
+
+Người kiểm cho biết một box sai đã được sửa. Lịch sử xác nhận track 5seq04 được thu từ 9,50 m còn 4,722–4,896 m trên 20 frame nội suy; track 90 bị xóa và track 2seq05 chỉnh nhỏ. Xem [review_history.md](ket-qua/review_history.md); không tự xác nhận toàn bộ11 cờ từ Completed.
+
+## Sửa bổ sung theo kết luận người
+
+P5 xác nhận yaw/IDseq03 và IDseq05; assistant đã sửa theo chỉ định, có đọc lạiCVAT. Reviewer vẫnP5; người thực thi sửa bổ sung làassistant.30 cuboid thay đổi đúng phạm vi, không thêm lượt mở ảnh. Hiện4 đúng/8 cờ thực hành đã xem,2 đúng/3 cờ holdout đã xem; QC6=11 Release,4 Hold. Chi tiết trong ket-qua/review_history.md và correction_log.csv.
