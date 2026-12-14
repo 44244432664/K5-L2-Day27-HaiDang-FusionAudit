@@ -4,7 +4,7 @@
 
 - Tên nhóm: HaiDang
 - Nhánh thực hiện: A · Cơ bản (dùng 6 luật có sẵn trong `scripts/fusion_checks_l2.py`)
-- Repo fork (nhánh làm việc `Linh`, tag khóa ngưỡng `lock-d27` tại `e0df103`): https://github.com/44244432664/K5-L2-Day27-HaiDang-FusionAudit
+- Repo fork (nhánh nộp `main`, tag khóa ngưỡng `lock-d27` tại `e0df103`): https://github.com/44244432664/K5-L2-Day27-HaiDang-FusionAudit
 - Danh sách thành viên, MSSV và phân công vai: xem [TEAM.md](../../TEAM.md)
 
 ## 2. Tóm tắt ngưỡng và kết quả kiểm định

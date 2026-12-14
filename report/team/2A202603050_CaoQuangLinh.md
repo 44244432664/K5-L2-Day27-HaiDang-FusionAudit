@@ -16,7 +16,7 @@
 
 ## 3. Bằng chứng
 
-- Các dòng đã ghi / phụ trách trong `ket-qua/`: toàn bộ tệp [thresholds.yaml](../../ket-qua/thresholds.yaml) (`6` ngưỡng kèm `# lý do:` từ `track_health_01..04.csv`), kiểm soát mốc khóa nhánh `Linh` + tag `lock-d27` tại commit `e0df103`.
+- Các dòng đã ghi / phụ trách trong `ket-qua/`: toàn bộ tệp [thresholds.yaml](../../ket-qua/thresholds.yaml) (`6` ngưỡng kèm `# lý do:` từ `track_health_01..04.csv`), kiểm soát mốc khóa tag `lock-d27` tại commit `e0df103` (đã gộp về nhánh nộp `main`).
 
 ## 4. Exit ticket (3 câu)
 

@@ -103,7 +103,7 @@ python scripts/push_cvat_labels.py create --seq "data/sequence_$seq" --zip "../d
 - [x] Hoàn tất [báo cáo nhóm](report/team/group_report.md). **Từng thành viên** sao chép [mẫu cá nhân](report/team/MSSV_HoTen.md) thành `report/team/<MSSV>_<HoTen>.md` và trả lời đủ ba câu Exit ticket.
 - [x] Xuất `ket-qua/present.pdf` gồm năm slide theo thứ tự: ngưỡng, cờ đúng/sai, calibration hay đồng bộ, kết quả sequence 05, quyết định và điều kiện. Dùng bảng hoặc biểu đồ với số liệu dẫn về tệp của nhóm.
 - [x] Nếu làm điểm cộng, hoàn thành `ket-qua/cvat_features.md` và mã trong `ket-qua/tinh-nang/`. [Xưởng tính năng CVAT](ngay-27/nang-cao-cvat.md)
-- [ ] Chạy `python -m labkit --checkpoint submit` đến khi trả mã 0. Đối chiếu [rubric](RUBRIC.md), kiểm tra danh sách tệp, commit và push bản cuối lên fork trước phút 135.
+- [x] Chạy `python -m labkit --checkpoint submit` đến khi trả mã 0. Đối chiếu [rubric](RUBRIC.md), kiểm tra danh sách tệp, commit và push bản cuối lên fork trước phút 135.
 
 ## CP6 · Phút 135–180 và hạn LMS
 
