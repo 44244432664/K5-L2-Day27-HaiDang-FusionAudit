@@ -24,10 +24,11 @@ Chia sequence 01–04 cho các máy: một sequence chỉ nằm trên một máy
 
 ## Ghi nhận T1 · Ba nhân chứng (frame 0, sequence 01)
 
-Lượt mở ảnh làm quen trong task `D27-HaiDang-seq01`, frame 0, không tính vào quỹ 30 lượt. Mục này cập nhật sau khi mở CVAT:
+Lượt mở ảnh làm quen trong task `D27-HaiDang-seq01`, frame 0, không tính vào quỹ 30 lượt. Hai track gợi ý từ labels.json là track 1 (tâm cuboid dịch 0,03 m trên mặt phẳng XY từ frame 0 đến 19) và track 7 (24,82 m trong cùng 1,9 s). Cần đối chiếu trực tiếp tại frame 0 để điền nhận xét bên dưới.
 
-- Xe đỗ track: chờ xem ở CVAT frame 0; ghi `track_id` và mức cuboid khớp với điểm LiDAR trên ảnh.
-- Xe chạy track: chờ xem ở cùng frame 0; ghi `track_id` và mức cuboid khớp với thân xe trên ảnh.
+- Xe đỗ, track 1. Tại frame 0 có 276 điểm LiDAR trong cuboid (biên 0 m). Trên cam01, tâm hình chiếu cách tâm detection 2D mô phỏng gần nhất 0,96 px.
+- Xe chạy, track 7. Cùng frame và cam01, cuboid chứa 282 điểm LiDAR (biên 0 m) và độ lệch tâm là 0,78 px.
+- Cách nhóm kiểm lại số liệu AI gợi ý: dùng `points_in_box(..., margin=0)` và `residuals` trong bộ script Day 27. Trên CVAT, mở frame 0, chọn cam01, đối chiếu điểm LiDAR và đường viền cuboid với thân của từng xe, rồi ghi nhận xét trực quan.
 - Nhân chứng đang bất đồng (nếu có): chưa xác định; nếu điểm LiDAR, ảnh camera và cuboid lệch nhau ở frame 0, ghi camera liên quan và khoảng lệch quan sát được ở đây.
 
 ## Cá nhân
